@@ -28,8 +28,8 @@ function MenuComingSoon() {
     <>
       <PageHero
         eyebrow="Food & drink"
-        title="Our new menu is on its way"
-        lede="We're putting the finishing touches to our seasonal menu. It'll be here very soon."
+        title="A new menu is coming"
+        lede="The kitchen is open and cooking as usual. We're just putting the finishing touches to our new seasonal menu, and it'll be online very soon."
         image="steak"
       >
         <Link href="/book" className="btn btn-gold">
@@ -45,7 +45,7 @@ function MenuComingSoon() {
       <Section tone="cream">
         <div className="grid gap-10 lg:grid-cols-2">
           <div className="rounded-[var(--radius-md)] bg-white p-7 shadow-soft">
-            <h2 className="text-2xl">When the kitchen is open</h2>
+            <h2 className="text-2xl">We&rsquo;re serving food now</h2>
             <dl className="mt-5 space-y-3">
               {site.kitchenHours.map((h) => (
                 <div key={h.label} className="flex flex-wrap justify-between gap-x-6 border-b border-black/5 pb-3">
@@ -58,7 +58,7 @@ function MenuComingSoon() {
               <Notice>
                 <p>
                   <strong>Allergies or dietary needs?</strong> Please tell us when you book and
-                  again when you order, the team will talk you through what&rsquo;s on and adapt
+                  again when you order, the team will talk you through tonight&rsquo;s dishes and adapt
                   a dish where we safely can.
                 </p>
               </Notice>
