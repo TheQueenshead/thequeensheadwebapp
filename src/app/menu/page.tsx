@@ -10,7 +10,7 @@ export const metadata: Metadata = site.comingSoon.menu
   ? {
       title: "Menu: Coming Soon",
       description:
-        "Our new seasonal menu at The Queen's Head, Littlebury is coming soon. Kitchen opening times and table bookings.",
+        "Our new seasonal menu at The Queen's Head, Littlebury is coming soon. Serving drinks only for now; food is coming soon.",
     }
   : {
       title: "Menu: Food & Drink",
@@ -28,8 +28,8 @@ function MenuComingSoon() {
     <>
       <PageHero
         eyebrow="Food & drink"
-        title="A new menu is coming"
-        lede="We're not serving food just yet. The kitchen is getting ready for our new seasonal menu, and we'll share it here as soon as it's ready."
+        title="Food is coming soon"
+        lede="For now we're serving drinks only. Our kitchen is getting ready for a new seasonal menu, and we'll share it here as soon as food is on."
         image="steak"
       >
         <Link href="/book" className="btn btn-gold">
@@ -47,7 +47,7 @@ function MenuComingSoon() {
           <div className="rounded-[var(--radius-md)] bg-white p-7 shadow-soft">
             <h2 className="text-2xl">Opening hours</h2>
             <dl className="mt-5 space-y-3">
-              {site.kitchenHours.map((h) => (
+              {site.openingHours.map((h) => (
                 <div key={h.label} className="flex flex-wrap justify-between gap-x-6 border-b border-black/5 pb-3">
                   <dt className="font-semibold text-ink">{h.label}</dt>
                   <dd className="text-muted">{h.value}</dd>
@@ -57,8 +57,8 @@ function MenuComingSoon() {
             <div className="mt-6">
               <Notice>
                 <p>
-                  <strong>Food isn&rsquo;t being served yet.</strong> These are our opening hours,
-                  and full allergen information will be published with the new menu.
+                  <strong>Drinks only for now.</strong> Food is coming soon, and full allergen
+                  information will be published with the new menu.
                 </p>
               </Notice>
             </div>
@@ -67,7 +67,7 @@ function MenuComingSoon() {
           <div className="rounded-[var(--radius-md)] bg-white p-7 shadow-soft">
             <h2 className="text-2xl">Be the first to see it</h2>
             <p className="mb-5 mt-3 text-muted">
-              Join our newsletter and we&rsquo;ll let you know as soon as the new menu is live.
+              Join our newsletter and we&rsquo;ll let you know as soon as we start serving food.
             </p>
             <NewsletterForm />
           </div>
@@ -103,7 +103,7 @@ function FullMenu() {
 
       <Section tone="cream">
         <div className="mb-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
-          {site.kitchenHours.map((h) => (
+          {site.openingHours.map((h) => (
             <p key={h.label}>
               <strong className="text-ink">{h.label}:</strong> {h.value}
             </p>

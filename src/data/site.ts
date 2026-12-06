@@ -73,7 +73,9 @@ export const site = {
     { day: "Saturday", open: "18:00", close: "close" },
     { day: "Sunday", open: "Private bookings", close: "" },
   ],
-  kitchenHours: [
+  // Shown on the home, contact, book and menu pages. While
+  // comingSoon.menu is true the site adds "drinks only, food coming soon".
+  openingHours: [
     { label: "Open to all", value: "Wed – Sat, 18:00 – close" },
     { label: "Private bookings", value: "7 days a week" },
   ],

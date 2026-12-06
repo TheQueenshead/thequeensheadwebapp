@@ -77,13 +77,14 @@ export default function ContactPage() {
                 </tbody>
               </table>
               <dl className="mt-4 space-y-1 text-sm">
-                {site.kitchenHours.map((k) => (
+                {site.openingHours.map((k) => (
                   <div key={k.label} className="flex justify-between gap-4">
                     <dt className="font-semibold">{k.label}</dt>
                     <dd className="text-muted">{k.value}</dd>
                   </div>
                 ))}
               </dl>
+              {site.comingSoon.menu && <p className="mt-3 text-sm font-medium text-ink">Serving drinks only for now. Food is coming soon.</p>}
               <p className="mt-3 text-xs text-muted">Open 7 days a week for private bookings. Get in touch to arrange. Hours may vary over Christmas, so check our socials.</p>
             </div>
 

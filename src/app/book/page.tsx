@@ -133,15 +133,16 @@ export default async function BookPage({
               <Photo id="wine" sizes="(max-width: 1024px) 100vw, 40vw" />
             </div>
             <div className="rounded-[var(--radius-md)] bg-white p-6 shadow-soft">
-              <h3 className="text-xl">{site.comingSoon.menu ? "Opening hours" : "Kitchen hours"}</h3>
+              <h3 className="text-xl">Opening hours</h3>
               <dl className="mt-3 space-y-2 text-sm">
-                {site.kitchenHours.map((h) => (
+                {site.openingHours.map((h) => (
                   <div key={h.label} className="flex justify-between gap-4 border-b border-dashed border-black/10 pb-2">
                     <dt className="font-semibold">{h.label}</dt>
                     <dd className="text-right text-muted">{h.value}</dd>
                   </div>
                 ))}
               </dl>
+              {site.comingSoon.menu && <p className="mt-3 text-sm font-medium text-ink">Serving drinks only for now. Food is coming soon.</p>}
             </div>
             <div className="rounded-[var(--radius-md)] bg-white p-6 shadow-soft">
               <h3 className="text-xl">Good to know</h3>

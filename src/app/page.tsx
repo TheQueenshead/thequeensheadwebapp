@@ -232,13 +232,14 @@ export default function HomePage() {
               {site.address.county} {site.address.postcode}
             </address>
             <dl className="mt-6 grid gap-2 text-sm sm:grid-cols-2">
-              {site.kitchenHours.map((h) => (
+              {site.openingHours.map((h) => (
                 <div key={h.label} className="rounded-[var(--radius-sm)] bg-white px-4 py-3">
                   <dt className="text-xs font-semibold uppercase tracking-wider text-muted">{h.label}</dt>
                   <dd className="font-medium text-ink">{h.value}</dd>
                 </div>
               ))}
             </dl>
+            {site.comingSoon.menu && <p className="mt-3 text-sm font-medium text-ink">Serving drinks only for now. Food is coming soon.</p>}
             <div className="mt-8 flex flex-wrap gap-3">
               <a href={site.map.directionsUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
                 Get directions
