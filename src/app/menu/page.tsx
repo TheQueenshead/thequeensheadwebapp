@@ -29,7 +29,7 @@ function MenuComingSoon() {
       <PageHero
         eyebrow="Food & drink"
         title="A new menu is coming"
-        lede="The kitchen is open and cooking as usual. We're just putting the finishing touches to our new seasonal menu, and it'll be online very soon."
+        lede="We're not serving food just yet. The kitchen is getting ready for our new seasonal menu, and we'll share it here as soon as it's ready."
         image="steak"
       >
         <Link href="/book" className="btn btn-gold">
@@ -45,7 +45,7 @@ function MenuComingSoon() {
       <Section tone="cream">
         <div className="grid gap-10 lg:grid-cols-2">
           <div className="rounded-[var(--radius-md)] bg-white p-7 shadow-soft">
-            <h2 className="text-2xl">We&rsquo;re serving food now</h2>
+            <h2 className="text-2xl">Opening hours</h2>
             <dl className="mt-5 space-y-3">
               {site.kitchenHours.map((h) => (
                 <div key={h.label} className="flex flex-wrap justify-between gap-x-6 border-b border-black/5 pb-3">
@@ -57,9 +57,8 @@ function MenuComingSoon() {
             <div className="mt-6">
               <Notice>
                 <p>
-                  <strong>Allergies or dietary needs?</strong> Please tell us when you book and
-                  again when you order, the team will talk you through tonight&rsquo;s dishes and adapt
-                  a dish where we safely can.
+                  <strong>Food isn&rsquo;t being served yet.</strong> These are our opening hours,
+                  and full allergen information will be published with the new menu.
                 </p>
               </Notice>
             </div>
@@ -76,7 +75,7 @@ function MenuComingSoon() {
       </Section>
 
       <CTABand
-        title="Hungry now?"
+        title="Planning a visit?"
         text="Send a booking request and we'll confirm your table."
         primary={{ href: "/book", label: "Book a table" }}
         secondary={{ href: "/private-dining", label: "Private dining" }}
