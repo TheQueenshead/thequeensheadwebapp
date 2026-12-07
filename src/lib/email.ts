@@ -13,7 +13,7 @@ import {
  * Set these in .env.local (and in Vercel → Project → Settings → Env):
  *   RESEND_API_KEY        — from resend.com
  *   ENQUIRY_TO_EMAIL      — the pub's inbox (can be comma-separated)
- *   ENQUIRY_FROM_EMAIL    — e.g. "The Queen's Head <enquiries@thequeensheadlittlebury.co.uk>"
+ *   ENQUIRY_FROM_EMAIL    — e.g. "The Queen’s Head <enquiries@thequeensheadlittlebury.co.uk>"
  *                            (domain must be verified in Resend)
  *   RESEND_AUDIENCE_ID    — optional, for newsletter sign-ups
  *
@@ -34,7 +34,8 @@ const TO = (process.env.ENQUIRY_TO_EMAIL ?? site.email)
   .map((s) => s.trim())
   .filter(Boolean);
 const FROM =
-  process.env.ENQUIRY_FROM_EMAIL ?? `${site.name} <onboarding@resend.dev>`;
+  // Plain apostrophe in the sender name: some mail servers mangle curly quotes in headers
+  process.env.ENQUIRY_FROM_EMAIL ?? `${site.name.replace("\u2019", "'")} <onboarding@resend.dev>`;
 
 const escape = (s: string) =>
   s.replace(/[&<>"']/g, (c) =>
@@ -127,11 +128,11 @@ export async function sendEnquiry(payload: EnquiryPayload) {
     from: FROM,
     to: payload.email,
     replyTo: TO,
-    subject: `We've received your ${label.toLowerCase()} | ${site.name}`,
+    subject: `We’ve received your ${label.toLowerCase()} | ${site.name}`,
     html: wrap(
       `Thank you, ${payload.name.split(" ")[0].slice(0, 30)}`,
-      `<p>We've received your ${label.toLowerCase()} and one of the team will be in touch shortly to confirm.</p>
-       <p style="color:#6b5f57;font-size:13px"><strong>Please note:</strong> this is an enquiry, not a confirmed booking. Nothing is reserved until we've replied.</p>
+      `<p>We’ve received your ${label.toLowerCase()} and one of the team will be in touch shortly to confirm.</p>
+       <p style="color:#6b5f57;font-size:13px"><strong>Please note:</strong> this is an enquiry, not a confirmed booking. Nothing is reserved until we’ve replied.</p>
        ${site.phone ? `<p style="margin-top:20px">Need us sooner? Call <a href="${site.phoneHref}" style="color:#8E1616">${escape(site.phone)}</a>.</p>` : `<p style="margin-top:20px">Need us sooner? Just reply to this email.</p>`}`,
     ),
   });

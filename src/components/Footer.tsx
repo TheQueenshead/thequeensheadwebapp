@@ -12,9 +12,10 @@ export default function Footer({ showBlog = true }: { showBlog?: boolean }) {
       <div className="container-site grid gap-10 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
         <div>
           <Logo light />
-          <p className="mt-5 max-w-[36ch] text-sm leading-relaxed text-white/65">
-            A restored 14th-century inn in the heart of Littlebury. Good food,
-            good drink, six cosy bedrooms and a warm Essex welcome.
+          <p className="mt-5 max-w-[36ch] text-pretty text-sm leading-relaxed text-white/65">
+            {site.comingSoon.menu
+              ? "A restored 14th-century inn in the heart of Littlebury. A well-kept bar, private hire seven days a week and a warm Essex welcome."
+              : "A restored 14th-century inn in the heart of Littlebury. Good food, good drink, six cosy bedrooms and a warm Essex welcome."}
           </p>
           <SocialLinks className="mt-6" />
         </div>

@@ -5,6 +5,16 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import Logo from "./Logo";
 import { mainNav } from "@/data/nav";
+import { site } from "@/data/site";
+
+// While the kitchen is closed the thing people can book today is private
+// hire, so that becomes the main button. It flips back to tables once
+// site.comingSoon.menu is switched off.
+const primaryCta = site.comingSoon.menu
+  ? { href: "/private-dining", label: "Private hire", short: "Hire" }
+  : { href: "/book", label: "Book a Table", short: "Book" };
+// Only offer "Stay" once there's somewhere to send people
+const showStay = !site.comingSoon.rooms || Boolean(site.bookingComUrl);
 
 export default function Header({ showBlog = true }: { showBlog?: boolean }) {
   const [open, setOpen] = useState(false);
@@ -71,13 +81,15 @@ export default function Header({ showBlog = true }: { showBlog?: boolean }) {
         </ul>
 
         <div className="flex items-center gap-2">
-          <Link href="/rooms" className="btn btn-outline btn-sm hidden whitespace-nowrap md:inline-flex">
-            Stay
-          </Link>
-          <Link href="/book" className="btn btn-primary btn-sm whitespace-nowrap">
+          {showStay && (
+            <Link href="/rooms" className="btn btn-outline btn-sm hidden whitespace-nowrap md:inline-flex">
+              Stay
+            </Link>
+          )}
+          <Link href={primaryCta.href} className="btn btn-primary btn-sm whitespace-nowrap">
             {/* Short label on phones so the header fits a 320px screen */}
-            <span className="sm:hidden" aria-hidden="true">Book</span>
-            <span className="sr-only sm:not-sr-only">Book a Table</span>
+            <span className="sm:hidden" aria-hidden="true">{primaryCta.short}</span>
+            <span className="sr-only sm:not-sr-only">{primaryCta.label}</span>
           </Link>
           <button
             type="button"
@@ -109,7 +121,7 @@ export default function Header({ showBlog = true }: { showBlog?: boolean }) {
         className="absolute inset-x-0 top-full h-[calc(100vh-100%)] overflow-y-auto border-t border-black/10 bg-cream xl:hidden"
       >
         <ul className="container-site flex flex-col gap-1 py-6">
-          {[{ href: "/", label: "Home" }, ...nav, { href: "/faq", label: "FAQ" }, { href: "/gift-cards", label: "Gift Cards" }, { href: "/careers", label: "Careers" }].map(
+          {[{ href: "/", label: "Home" }, ...nav, { href: "/faq", label: "FAQ" }].map(
             (item) => (
               <li key={item.href}>
                 <Link
@@ -125,12 +137,14 @@ export default function Header({ showBlog = true }: { showBlog?: boolean }) {
             ),
           )}
           <li className="mt-4 flex flex-wrap gap-3 px-3">
-            <Link href="/book" className="btn btn-primary">
-              Book a Table
+            <Link href={primaryCta.href} className="btn btn-primary">
+              {primaryCta.label}
             </Link>
-            <Link href="/rooms" className="btn btn-outline">
-              Book a Room
-            </Link>
+            {showStay && (
+              <Link href="/rooms" className="btn btn-outline">
+                Stay
+              </Link>
+            )}
           </li>
         </ul>
       </div>

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   return (
     <>
-      <PageHero eyebrow="Legal" title="Privacy policy" />
+      <PageHero title="Privacy policy" />
       <Section tone="cream">
         <div className="prose-brand mx-auto max-w-[70ch]">
           <p>
@@ -21,7 +21,7 @@ export default function PrivacyPage() {
           </p>
           <h2>What we collect</h2>
           <p>
-            When you send an enquiry (table booking, room availability, private dining, gift
+            When you send an enquiry (table booking, room availability, private hire, gift
             card, careers or general contact) we collect the details you enter, typically your
             name, email address, phone number and the content of your message. When you join
             our newsletter we collect your email address and, optionally, your first name.

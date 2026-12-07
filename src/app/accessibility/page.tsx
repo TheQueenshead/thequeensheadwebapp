@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function AccessibilityPage() {
   return (
     <>
-      <PageHero eyebrow="Accessibility" title="Everyone's welcome" />
+      <PageHero title="Everyone’s welcome" />
       <Section tone="cream">
         <div className="prose-brand mx-auto max-w-[70ch]">
           <h2>This website</h2>

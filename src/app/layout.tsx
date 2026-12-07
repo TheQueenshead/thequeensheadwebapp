@@ -4,6 +4,7 @@ import "./globals.css";
 import { site } from "@/data/site";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { TimberBand } from "@/components/ui";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import JsonLd from "@/components/JsonLd";
 import RevealOnScroll from "@/components/RevealOnScroll";
@@ -31,7 +32,7 @@ const workSans = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} | Pub, Restaurant & Rooms in Littlebury, Essex`,
+    default: `${site.name} | Village Pub & Inn in Littlebury, Essex`,
     template: `%s | ${site.name}, Littlebury`,
   },
   description: site.description,
@@ -61,6 +62,7 @@ export default function RootLayout({
         <main id="main" className="flex-1">
           {children}
         </main>
+        <TimberBand />
         <Footer showBlog={showBlog} />
         <WhatsAppButton />
         <JsonLd />

@@ -43,7 +43,7 @@ export const events: Event[] = [
     time: "8.30pm",
     desc: "An evening of Irish music with The Black Velvet Band and special guests Rosie and Seamus (harmonies and guitar magic), Tony Pitts (king of mandolin) and Frank Corr (the legend of Irish trad music).",
     poster: "/images/events/black-velvet-band-2026-11-07.jpg",
-    posterAlt: "Poster: The Black Velvet Band with special guests Rosie and Seamus, Tony Pitts and Frank Corr, at the Queen's Head, Littlebury, Saturday November 7th, 8.30pm",
+    posterAlt: "Poster: The Black Velvet Band with special guests Rosie and Seamus, Tony Pitts and Frank Corr, at the Queen’s Head, Littlebury, Saturday November 7th, 8.30pm",
     bookable: true,
   },
 ];

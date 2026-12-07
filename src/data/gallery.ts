@@ -1,31 +1,21 @@
 import type { ImageKey } from "./images";
 
-/** Add or remove photos here. `cat` drives the filter buttons. */
+/**
+ * Add or remove photos here. `cat` drives the filter buttons.
+ * Only the pub's own film stills and stock photos that look like what
+ * they're filed under are listed; add the real photography here as it arrives.
+ */
 export const gallery: { id: ImageKey; cat: string; wide?: boolean }[] = [
-  { id: "exteriorEvening", cat: "The pub", wide: true },
-  { id: "barInterior", cat: "The pub" },
-  { id: "fireplace", cat: "The pub" },
-  { id: "diningRoom", cat: "The pub" },
-  { id: "garden", cat: "The pub" },
-  { id: "exteriorDay", cat: "The pub" },
-  { id: "roast", cat: "Food & drink" },
-  { id: "steak", cat: "Food & drink", wide: true },
-  { id: "fishChips", cat: "Food & drink" },
-  { id: "dessert", cat: "Food & drink" },
-  { id: "ale", cat: "Food & drink" },
+  { id: "pubSign", cat: "The pub", wide: true },
+  { id: "barRoom", cat: "The pub" },
+  { id: "fire", cat: "The pub" },
+  { id: "handpump", cat: "The pub" },
+  { id: "pints", cat: "Food & drink", wide: true },
   { id: "wine", cat: "Food & drink" },
-  { id: "breakfast", cat: "Food & drink" },
-  { id: "roomSix", cat: "Rooms", wide: true },
-  { id: "roomOne", cat: "Rooms" },
-  { id: "roomTwo", cat: "Rooms" },
-  { id: "roomThree", cat: "Rooms" },
-  { id: "bathroom", cat: "Rooms" },
-  { id: "team", cat: "People & events" },
-  { id: "chef", cat: "People & events" },
+  { id: "fishChips", cat: "Food & drink" },
+  { id: "steak", cat: "Food & drink" },
   { id: "liveMusic", cat: "People & events" },
-  { id: "celebration", cat: "People & events", wide: true },
-  { id: "audleyEnd", cat: "Local area" },
+  { id: "friendsDinner", cat: "People & events" },
+  { id: "candlelitParty", cat: "People & events", wide: true },
   { id: "countryside", cat: "Local area", wide: true },
-  { id: "saffronWalden", cat: "Local area" },
-  { id: "walking", cat: "Local area" },
 ];

@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero, Photo, Section, SectionHead, Card, CTABand } from "@/components/ui";
 import { attractions, walks } from "@/data/local";
+import { site } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "About & Local Area",
   description:
-    "The Queen's Head is a Grade II listed village inn in Littlebury, a mile from Audley End House. Things to do nearby, from Saffron Walden to IWM Duxford, and walks from the village.",
+    "The Queen’s Head is a Grade II listed village inn in Littlebury, a mile from Audley End House. Things to do nearby, from Saffron Walden to IWM Duxford, and walks from the village.",
 };
 
 /** Historic England's official record of the building */
@@ -16,57 +17,68 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
-        eyebrow="Our story"
         title="A listed inn on the village High Street"
-        lede="The Queen's Head is a timber-framed, Grade II listed inn in the heart of Littlebury, a mile from Audley End House and a mile and a half from Saffron Walden."
-        image="sharingTable"
+        lede="The Queen’s Head is a timber-framed, Grade II listed inn in the heart of Littlebury, a mile from Audley End House and a mile and a half from Saffron Walden."
+        image="barInterior"
       />
 
       <Section tone="cream">
-        <div className="grid items-center gap-12 lg:grid-cols-2">
-          <div className="reveal relative aspect-[4/5] overflow-hidden rounded-[var(--radius-lg)] shadow-lift">
-            <Photo id="friendsToast" sizes="(max-width: 1024px) 100vw, 50vw" />
-          </div>
+        <div className="grid items-start gap-12 lg:grid-cols-[1.25fr_1fr] lg:gap-20">
           <div>
-            <SectionHead eyebrow="Who we are" title="The village pub, with rooms upstairs" />
-            <p className="text-lg">
+            <h2 className="text-3xl md:text-[2.6rem]">The village pub, with rooms upstairs</h2>
+            <p className="mt-8 border-l-0 font-display text-2xl leading-snug text-ink md:text-[1.9rem]">
               We believe a pub should be the living room of its village, somewhere for a
-              pint after work, a family celebration, a quiet dinner for two,
+              pint after work, a family celebration, a quiet evening for two,
               or a bed for the night after a day out at Audley End.
             </p>
+            <div className="mt-8 border-t-[3px] border-oak pt-6">
             <p className="mt-4">
-              Inside you&rsquo;ll find old beams and plenty of character, with Spanish tapas,
-              Mediterranean dishes and British pub classics on the menu, and bedrooms upstairs
-              for anyone who wants to make a night of it.
+              {site.comingSoon.menu ? (
+                <>
+                  Inside you&rsquo;ll find old beams and plenty of character, a well-kept bar,
+                  and bedrooms upstairs for anyone who wants to make a night of it. Our kitchen
+                  is getting ready for a new menu, so for now we&rsquo;re serving drinks only.
+                </>
+              ) : (
+                <>
+                  Inside you&rsquo;ll find old beams and plenty of character, with Spanish tapas,
+                  Mediterranean dishes and British pub classics on the menu, and bedrooms upstairs
+                  for anyone who wants to make a night of it.
+                </>
+              )}
             </p>
             <p className="mt-4">
-              We&rsquo;re open to everyone Wednesday to Saturday from 6pm, and 7 days a week
+              We&rsquo;re open to everyone Wednesday to Saturday from 6pm, and seven days a week
               for private bookings.
             </p>
+            </div>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/book" className="btn btn-primary">
                 Book a table
               </Link>
-              <Link href="/menu" className="btn btn-outline">
-                See the menu
+              <Link href="/private-dining" className="btn btn-outline">
+                Private hire
               </Link>
             </div>
+          </div>
+          <div className="reveal relative aspect-[4/5] overflow-hidden rounded-[var(--radius-sm)] ring-1 ring-oak/30 ring-offset-8 ring-offset-cream lg:mt-24">
+            <Photo id="friendsToast" sizes="(max-width: 1024px) 100vw, 40vw" />
           </div>
         </div>
       </Section>
 
       {/* The building — facts from the official listing */}
       <Section tone="ink">
-        <SectionHead eyebrow="The building" title="Part of Littlebury's history" center light />
-        <ul className="reveal-stagger grid gap-6 md:grid-cols-3">
+        <SectionHead title="Part of Littlebury’s history" center light />
+        <ul className="reveal-stagger mx-auto grid max-w-4xl gap-8 md:grid-cols-3 md:gap-0 md:divide-x md:divide-gold/30">
           {[
             { k: "Grade II", v: "Listed as a building of special architectural and historic interest since 1967." },
             { k: "Timber-framed", v: "A timber-framed and plastered building, with 18th-century features on the outside." },
             { k: "Littlebury", v: "It stands on the village High Street (the B1383), a mile from Audley End House." },
           ].map((f) => (
-            <li key={f.k} className="rounded-[var(--radius-md)] border border-white/10 bg-white/5 p-6">
+            <li key={f.k} className="text-center md:px-8">
               <p className="font-display text-3xl text-gold">{f.k}</p>
-              <p className="mt-2 text-white/80">{f.v}</p>
+              <p className="mt-2 text-pretty text-white/80">{f.v}</p>
             </li>
           ))}
         </ul>
@@ -81,18 +93,15 @@ export default function AboutPage() {
       {/* Local area */}
       <Section tone="white" id="local-area">
         <SectionHead
-          eyebrow="The local area"
           title="Things to see and do nearby"
           lede="Audley End is on our doorstep and Saffron Walden is just down the road, with Duxford, Thaxted and Cambridge all within easy reach."
         />
-        <ul className="reveal-stagger grid gap-5 md:grid-cols-2">
+        <ul className="reveal-stagger grid gap-x-12 gap-y-10 md:grid-cols-2">
           {attractions.map((a) => (
-            <li key={a.name} className="flex flex-col rounded-[var(--radius-md)] bg-cream p-6 shadow-soft">
+            <li key={a.name} className="flex flex-col border-t-[3px] border-oak pt-5">
               <div className="flex items-baseline justify-between gap-3">
                 <h3 className="text-xl">{a.name}</h3>
-                <span className="shrink-0 rounded-full border border-gold-dark bg-white px-3 py-1 text-xs font-semibold">
-                  {a.distance}
-                </span>
+                <span className="shrink-0 text-sm font-semibold text-wine">{a.distance}</span>
               </div>
               <p className="mt-2 flex-1 text-sm text-body">{a.desc}</p>
               <a href={a.url} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-sm font-semibold text-wine">
@@ -112,12 +121,11 @@ export default function AboutPage() {
         <div className="grid gap-12 lg:grid-cols-[1fr_1.3fr]">
           <div>
             <SectionHead
-              eyebrow="Walking"
               title="Walks around Littlebury"
               lede="Rolling farmland, quiet lanes and the Icknield Way close by. Here are a few published routes to get you started."
             />
             <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-lg)] shadow-lift">
-              <Photo id="walking" sizes="(max-width: 1024px) 100vw, 40vw" />
+              <Photo id="countryside" sizes="(max-width: 1024px) 100vw, 40vw" />
             </div>
           </div>
           <div className="reveal-stagger grid gap-5 sm:grid-cols-2">
@@ -141,7 +149,11 @@ export default function AboutPage() {
 
       <CTABand
         title="Make a day of it"
-        text="Explore Audley End and Saffron Walden, then come back to us for something to eat and drink."
+        text={
+          site.comingSoon.menu
+            ? "Explore Audley End and Saffron Walden, then come back to us for a drink by the fire."
+            : "Explore Audley End and Saffron Walden, then come back to us for something to eat and drink."
+        }
         primary={{ href: "/book", label: "Book a table" }}
         secondary={{ href: "/rooms", label: "Stay the night" }}
       />

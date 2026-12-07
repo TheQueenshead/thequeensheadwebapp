@@ -14,7 +14,7 @@ export default function Logo({
   return (
     <Link
       href="/"
-      aria-label="Home: The Queen's Head, Littlebury"
+      aria-label="Home: The Queen’s Head, Littlebury"
       className={`flex items-center gap-2 no-underline sm:gap-3 hover:no-underline ${className}`}
     >
       <span
@@ -32,7 +32,7 @@ export default function Logo({
           The Queen&rsquo;s Head
         </span>
         <span
-          className={`mt-1 hidden text-[0.62rem] font-medium uppercase tracking-[0.18em] sm:block ${
+          className={`mt-1 hidden text-[0.75rem] font-medium uppercase tracking-[0.12em] sm:block ${
             light ? "text-gold" : "text-muted"
           }`}
         >
