@@ -5,6 +5,7 @@ import HeroVideo from "@/components/HeroVideo";
 import Reviews from "@/components/Reviews";
 import MapEmbed from "@/components/MapEmbed";
 import NewsletterForm from "@/components/forms/NewsletterForm";
+import ComingSoonLanding from "@/components/ComingSoonLanding";
 import { site } from "@/data/site";
 import { rooms } from "@/data/rooms";
 import { events } from "@/data/events";
@@ -14,6 +15,8 @@ import { upcoming, eventDateParts } from "@/lib/events";
 export const revalidate = 86400;
 
 export default function HomePage() {
+  if (site.comingSoon.home) return <ComingSoonLanding />;
+
   const nextEvents = upcoming(events).slice(0, 3);
   const featuredRooms = rooms.slice(0, 3);
 

@@ -48,6 +48,8 @@ export const site = {
    *         (only switch off once that content is real and signed off).
    */
   comingSoon: {
+    // true → the homepage shows the "bar open, food coming soon" landing page
+    home: true,
     menu: true,
     rooms: true,
   },

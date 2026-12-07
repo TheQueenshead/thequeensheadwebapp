@@ -4,7 +4,7 @@ export const mainNav = [
   { href: "/rooms", label: "Rooms" },
   { href: "/events", label: "Events" },
   { href: "/private-dining", label: "Private Dining" },
-  { href: "/gallery", label: "Gallery" },
+  // { href: "/gallery", label: "Gallery" },
   { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact" },
 ];
