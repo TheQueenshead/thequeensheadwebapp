@@ -8,7 +8,7 @@ import { getPosts, formatDate } from "@/lib/blog";
 export const metadata: Metadata = {
   title: "Blog: News & Local Guides",
   description:
-    "News from The Queen's Head, Littlebury: seasonal menus, events, the history of the inn and our guides to Saffron Walden, Audley End and the local countryside.",
+    "News from The Queen’s Head, Littlebury: seasonal menus, events, the history of the inn and our guides to Saffron Walden, Audley End and the local countryside.",
 };
 
 export default function BlogPage() {
@@ -20,9 +20,8 @@ export default function BlogPage() {
   return (
     <>
       <PageHero
-        eyebrow="Blog"
         title="News, notes & local guides"
-        lede="What's new on the menu, what's coming up, and our favourite things to do within a few miles of the front door."
+        lede="What’s new on the menu, what’s coming up, and our favourite things to do within a few miles of the front door."
       />
 
       <Section tone="cream">
@@ -69,10 +68,9 @@ export default function BlogPage() {
 
       <Section tone="ink">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="eyebrow mb-3">Newsletter</p>
           <h2 className="text-3xl">Get these in your inbox</h2>
           <p className="mb-8 mt-3 text-white/80">Roughly once a month: new menus, upcoming events, local tips.</p>
-          <div className="rounded-[var(--radius-lg)] bg-white p-6 text-body">
+          <div className="form-panel text-body">
             <NewsletterForm />
           </div>
         </div>

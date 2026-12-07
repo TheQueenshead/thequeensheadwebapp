@@ -19,9 +19,8 @@ export default function Reviews() {
     <Section tone="white">
       <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
         <SectionHead
-          eyebrow="Kind words"
           title="What our guests say"
-          lede="We're proud of our reviews, and prouder still of the regulars who keep coming back."
+          lede="We’re proud of our reviews, and prouder still of the regulars who keep coming back."
         />
         {rating && (
           <a

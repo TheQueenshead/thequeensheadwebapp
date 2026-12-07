@@ -44,7 +44,7 @@ export default function Image() {
           Littlebury · Est. 14th Century
         </div>
         <div style={{ fontSize: 30, marginTop: 40, color: "rgba(248,238,223,0.85)" }}>
-          Pub · Restaurant · Rooms
+          Village Pub · Private Hire · Rooms
         </div>
       </div>
     ),

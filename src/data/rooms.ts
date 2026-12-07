@@ -1,5 +1,3 @@
-import type { ImageKey } from "./images";
-
 /**
  * ROOMS — six guest bedrooms.
  * SAMPLE CONTENT — replace names, descriptions and rates with the client's.
@@ -15,7 +13,6 @@ export type Room = {
   size: string;
   from: number;
   features: string[];
-  images: ImageKey[];
   dogFriendly?: boolean;
   accessible?: boolean;
 };
@@ -31,7 +28,6 @@ export const rooms: Room[] = [
     size: "32 m²",
     from: 185,
     features: ["Roll-top bath & walk-in shower", "Village green views", "Nespresso machine", "Bathrobes & slippers"],
-    images: ["roomSix", "bathroom"],
   },
   {
     slug: "the-cam",
@@ -43,7 +39,6 @@ export const rooms: Room[] = [
     size: "24 m²",
     from: 145,
     features: ["Garden views", "Rain shower", "Smart TV", "Fresh milk & biscuits"],
-    images: ["roomTwo", "bathroom"],
   },
   {
     slug: "the-saffron",
@@ -55,19 +50,17 @@ export const rooms: Room[] = [
     size: "22 m²",
     from: 140,
     features: ["Window seat", "Walk-in shower", "Smart TV", "Nespresso machine"],
-    images: ["roomThree"],
   },
   {
     slug: "the-orchard",
     name: "The Orchard",
     short: "A cosy double tucked under the eaves, and dogs are welcome.",
-    desc: "Up in the eaves with sloping ceilings and exposed timbers, The Orchard is the snuggest of our rooms. It's also our dog-friendly room, with a bed, bowl and a treat waiting for four-legged guests.",
+    desc: "Up in the eaves with sloping ceilings and exposed timbers, The Orchard is the snuggest of our rooms. It’s also our dog-friendly room, with a bed, bowl and a treat waiting for four-legged guests.",
     bed: "Double",
     sleeps: 2,
     size: "18 m²",
     from: 120,
     features: ["Dog friendly (£20/night)", "Exposed beams", "En-suite shower", "Fresh milk & biscuits"],
-    images: ["roomOne"],
     dogFriendly: true,
   },
   {
@@ -80,7 +73,6 @@ export const rooms: Room[] = [
     size: "21 m²",
     from: 135,
     features: ["Twin or king set-up", "Bath with shower", "Smart TV", "Desk"],
-    images: ["roomFive"],
   },
   {
     slug: "the-coach-house",
@@ -92,7 +84,6 @@ export const rooms: Room[] = [
     size: "26 m²",
     from: 150,
     features: ["Step-free access", "Private entrance", "Wet-room", "Parking right outside"],
-    images: ["roomFour", "bathroom"],
     accessible: true,
   },
 ];

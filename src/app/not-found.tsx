@@ -5,7 +5,6 @@ export default function NotFound() {
   return (
     <Section tone="cream" className="min-h-[60vh] flex items-center">
       <div className="mx-auto max-w-xl text-center">
-        <p className="eyebrow mb-3">404</p>
         <h1 className="text-4xl md:text-5xl">This table doesn&rsquo;t exist</h1>
         <p className="mt-4 text-muted">
           The page you&rsquo;re after has moved or was never here. Let&rsquo;s get you back to

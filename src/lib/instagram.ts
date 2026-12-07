@@ -53,7 +53,7 @@ export async function getInstagramPhotos(): Promise<GalleryItem[]> {
       const alt =
         post.altText?.trim() ||
         post.children?.[0]?.altText?.trim() ||
-        (caption ? clip(caption, 120) : "Photo from The Queen's Head on Instagram");
+        (caption ? clip(caption, 120) : "Photo from The Queen’s Head on Instagram");
 
       items.push({
         key: post.id,

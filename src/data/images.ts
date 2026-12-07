@@ -22,40 +22,65 @@ const u = (id: string, w = 1600) =>
     : `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`;
 
 export const images = {
+  // Stills from the pub's own film (public/video/story.mp4). These are the
+  // Queen's Head's own footage, so they're used where the real place matters.
+  pubSign: {
+    src: "/images/film/pub-sign.jpg",
+    alt: "The painted Queen’s Head sign hanging outside the pub at dusk, lit windows beside it",
+  },
+  handpump: {
+    src: "/images/film/handpump.jpg",
+    alt: "A Timothy Taylor’s Landlord hand pump on the bar",
+  },
+  pints: {
+    src: "/images/film/pints.jpg",
+    alt: "Three pints raised together across a table in the bar",
+  },
+  fire: {
+    src: "/images/film/fire.jpg",
+    alt: "A log fire glowing beyond a polished table",
+  },
+  barRoom: {
+    src: "/images/film/bar-room.jpg",
+    alt: "The bar room in the evening, chairs up on the tables and light through a sash window",
+  },
+
+  // Stock stand-ins. Several don't show what their key names; the alt text
+  // describes what is actually in each photo until real photography arrives.
   // Exterior / venue
   exteriorEvening: {
     src: u("photo-1572116469696-31de0f17cc34"),
-    alt: "The warm glow of a traditional English country pub at dusk",
+    alt: "A modern cocktail bar lit by hanging bulbs",
   },
   exteriorDay: {
     src: u("photo-1529543544282-ea669407fca3"),
-    alt: "Timber-framed village inn with hanging baskets on a summer's day",
+    alt: "A plate of food beside a glass of red wine",
   },
   barInterior: {
     src: u("photo-1514933651103-005eec06c04b"),
-    alt: "Cosy pub bar with wooden beams and soft lighting",
+    alt: "A busy bar with chalkboard menus and warm pendant lights",
   },
   fireplace: {
     src: u("photo-1482938289607-e9573fc25ebb"),
-    alt: "Open fire crackling in a stone hearth",
+    alt: "A pale, misty winter field",
   },
   diningRoom: {
     src: u("photo-1517248135467-4c7edcad34c4"),
-    alt: "Candlelit dining room laid for dinner",
+    alt: "A modern restaurant dining room with dark chairs",
   },
   privateDining: {
     src: u("photo-1519167758481-83f550bb49b3"),
-    alt: "Long table dressed for a private celebration",
+    alt: "A large banqueting room with round tables",
   },
   garden: {
     src: u("photo-1592861956120-e524fc739696"),
-    alt: "Pub garden tables under a summer sky",
+    alt: "Friends eating together at a restaurant table",
   },
 
   // Food & drink
   roast: {
     src: u("photo-1544025162-d76694265947"),
-    alt: "Sunday roast with crisp roast potatoes and gravy",
+    alt: "A rack of ribs on a board with tomatoes and dips",
   },
   steak: {
     src: u("photo-1600891964092-4316c288032e"),
@@ -67,77 +92,44 @@ export const images = {
   },
   dessert: {
     src: u("photo-1551024506-0bccd828d307"),
-    alt: "Sticky toffee pudding with cream",
+    alt: "Caramel sauce pouring onto a dessert",
   },
   ale: {
     src: u("photo-1436076863939-06870fe779c2"),
-    alt: "A pint of local cask ale on the bar",
+    alt: "Two beer bottles raised against a sunset",
   },
   wine: {
     src: u("photo-1510812431401-41d2bd2722f3"),
-    alt: "Two glasses of red wine by candlelight",
-  },
-  breakfast: {
-    src: u("photo-1533089860892-a7c6f0a88666"),
-    alt: "Full English breakfast served in the dining room",
+    alt: "Friends raising glasses of red wine",
   },
   chef: {
     src: u("photo-1577219491135-ce391730fb2c"),
-    alt: "Chef plating a dish in the kitchen",
+    alt: "A chef working under copper heat lamps",
   },
 
-  // Rooms
-  roomOne: {
-    src: u("photo-1611892440504-42a792e24d32"),
-    alt: "Double bedroom with exposed beams and crisp white linen",
-  },
-  roomTwo: {
-    src: u("photo-1590490360182-c33d57733427"),
-    alt: "Bright bedroom with a comfortable king-size bed",
-  },
-  roomThree: {
-    src: u("photo-1566665797739-1674de7a421a"),
-    alt: "Country bedroom with wooden furniture and a window seat",
-  },
-  roomFour: {
-    src: u("photo-1595576508898-0ad5c879a061"),
-    alt: "Elegant bedroom with soft neutral tones",
-  },
-  roomFive: {
-    src: u("photo-1618773928121-c32242e63f39"),
-    alt: "Cosy twin room with two single beds",
-  },
-  roomSix: {
-    src: u("photo-1631049307264-da0ec9d70304"),
-    alt: "Spacious suite with a seating area",
-  },
-  bathroom: {
-    src: u("photo-1552321554-5fefe8c9ef14"),
-    alt: "En-suite bathroom with a walk-in shower",
-  },
 
   // Local area
   audleyEnd: {
     src: u("photo-1533929736458-ca588d08c8be"),
-    alt: "A grand English country house and parkland",
+    alt: "Tower Bridge in London on a cloudy day",
   },
   countryside: {
     src: u("photo-1500382017468-9049fed747ef"),
-    alt: "Rolling Essex farmland on a walking route",
+    alt: "Farmland at sunset",
   },
   saffronWalden: {
     src: u("photo-1596436889106-be35e843f974"),
-    alt: "Historic market town street with colourful buildings",
+    alt: "A swimming pool lined with palm trees at dusk",
   },
   walking: {
     src: u("photo-1551632811-561732d1e306"),
-    alt: "Walkers on a footpath through the fields",
+    alt: "Two walkers on a mountain footpath",
   },
 
   // People / events
   team: {
     src: u("photo-1556910103-1c02745aae4d"),
-    alt: "The team behind the bar sharing a laugh",
+    alt: "Friends cooking together in a kitchen",
   },
   liveMusic: {
     src: u("photo-1511671782779-c97d3d27a1d4"),
@@ -145,7 +137,7 @@ export const images = {
   },
   quiz: {
     src: u("photo-1543007630-9710e4a00a20"),
-    alt: "Friends gathered round a table on quiz night",
+    alt: "A bar lit by rows of hanging bulbs",
   },
   // People eating — About and Private Dining pages
   sharingTable: {
@@ -162,11 +154,11 @@ export const images = {
   },
   friendsDinner: {
     src: u("photo-1533777419517-3e4017e2e15a"),
-    alt: "Friends sharing a toast over dinner",
+    alt: "A family raising glasses over dinner",
   },
   celebration: {
     src: u("photo-1530103862676-de8c9debad1d"),
-    alt: "Friends raising glasses at a celebration",
+    alt: "Balloons on a ceiling",
   },
   giftCard: {
     src: u("photo-1513885535751-8b9238bd345a"),

@@ -27,7 +27,6 @@ export default function HomePage() {
         <HeroVideo />
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/40 to-black/25" />
         <div className="hero-in container-site w-full pb-16 pt-32 md:pb-24">
-          <p className="eyebrow !text-gold mb-4">Littlebury · Saffron Walden · Essex</p>
           <h1 className="max-w-[14ch] text-5xl leading-[1.02] text-white md:text-7xl">
             A 14th-century inn with a very warm welcome
           </h1>
@@ -53,8 +52,7 @@ export default function HomePage() {
       <Section tone="cream">
         <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.1fr]">
           <div className="reveal">
-            <p className="eyebrow mb-3">Welcome</p>
-            <h2 className="gold-rule text-3xl md:text-[2.75rem]">
+            <h2 className="text-3xl md:text-[2.75rem]">
               The living room of the village, for centuries
             </h2>
             <p className="mt-6 text-lg text-body">
@@ -92,25 +90,23 @@ export default function HomePage() {
       {/* ---------- EAT / STAY / CELEBRATE ---------- */}
       <Section tone="white">
         <SectionHead
-          eyebrow="What we do"
           title="Eat, drink, stay, celebrate"
-          lede="Four good reasons to find us, and a few more once you're here."
+          lede="Four good reasons to find us, and a few more once you’re here."
           center
         />
         <div className="reveal-stagger grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-          <ImageTile href="/menu" image="steak" subtitle="Eat" title="Food & Drink" tall />
-          <ImageTile href="/rooms" image={site.comingSoon.rooms ? "exteriorEvening" : "roomOne"} subtitle="Stay" title="Six Bedrooms" tall />
-          <ImageTile href="/events" image="liveMusic" subtitle="What's on" title="Events" tall />
-          <ImageTile href="/private-dining" image="privateDining" subtitle="Celebrate" title="Private Dining" tall />
+          <ImageTile href="/menu" image="steak" title="Food & Drink" tall />
+          <ImageTile href="/rooms" image="fire" title="Six Bedrooms" tall />
+          <ImageTile href="/events" image="liveMusic" title="Events" tall />
+          <ImageTile href="/private-dining" image="privateDining" title="Private Hire" tall />
         </div>
       </Section>
 
       {/* ---------- VIDEO ---------- */}
       <Section tone="ink">
         <SectionHead
-          eyebrow="Our story on film"
           title="Come and see for yourself"
-          lede="45 seconds behind the bar, in the kitchen and around the village, the Queen's Head as our regulars know it."
+          lede="45 seconds behind the bar, in the kitchen and around the village, the Queen’s Head as our regulars know it."
           center
           light
         />
@@ -124,7 +120,6 @@ export default function HomePage() {
         <Section tone="cream">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <SectionHead
-              eyebrow="Stay with us"
               title="Six rooms above the pub"
               lede="Oak beams, deep mattresses, proper breakfasts. Each room is different; all of them are quiet."
             />
@@ -137,12 +132,9 @@ export default function HomePage() {
               <Link
                 key={r.slug}
                 href={`/rooms#${r.slug}`}
-                className="group lift overflow-hidden rounded-[var(--radius-md)] bg-white shadow-soft no-underline hover:no-underline"
+                className="group block border-t-[3px] border-oak pt-5 no-underline hover:no-underline"
               >
-                <div className="relative aspect-[4/3] overflow-hidden">
-                  <Photo id={r.images[0]} className="transition-transform duration-700 group-hover:scale-105" sizes="(max-width: 768px) 100vw, 33vw" />
-                </div>
-                <div className="p-6">
+                <div>
                   <div className="flex items-baseline justify-between gap-3">
                     <h3 className="text-2xl">{r.name}</h3>
                     <p className="shrink-0 font-display text-wine">
@@ -162,9 +154,8 @@ export default function HomePage() {
         <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr]">
           <div>
             <SectionHead
-              eyebrow="What's on"
               title="Events at the pub"
-              lede="Sign up and we'll let you know first when something's on."
+              lede="Sign up and we’ll let you know first when something’s on."
             />
             <NewsletterForm />
           </div>
@@ -223,7 +214,6 @@ export default function HomePage() {
         <div className="grid items-center gap-12 lg:grid-cols-2">
           <div>
             <SectionHead
-              eyebrow="Find us"
               title="Just off the road to Cambridge"
               lede="A mile and a half north-west of Saffron Walden, a mile from Audley End House, and about two miles from Audley End station."
             />
@@ -260,7 +250,7 @@ export default function HomePage() {
 
       <CTABand
         title="Hungry yet?"
-        text="Tables go quickly at weekends. Send us a booking request and we'll confirm by email or phone."
+        text="Tables go quickly at weekends. Send us a booking request and we’ll confirm by email or phone."
         primary={{ href: "/book", label: "Book a Table" }}
         secondary={{ href: "/menu", label: "See the Menu" }}
       />

@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PageHero, Photo, Section, Notice } from "@/components/ui";
+import { PageHero, Photo, Section, Notice, HoursBoard } from "@/components/ui";
 import EnquiryForm, { type FieldDef } from "@/components/forms/EnquiryForm";
 import { site } from "@/data/site";
 import { events } from "@/data/events";
 
+const drinksOnly = site.comingSoon.menu;
+
 export const metadata: Metadata = {
   title: "Book a Table",
   description:
-    "Request a table at The Queen's Head, Littlebury. Tell us your date, time and party size and we'll confirm your booking.",
+    "Request a table at The Queen’s Head, Littlebury. Tell us your date, time and party size and we’ll confirm your booking.",
 };
 
 const times = [
@@ -64,14 +66,15 @@ export default async function BookPage({
   return (
     <>
       <PageHero
-        eyebrow={ev ? "Events" : "Reservations"}
-        title={ev ? `Book for ${ev.title}` : "Book a table"}
+        title={ev ? `Book for ${ev.title}` : drinksOnly ? "Book a table for drinks" : "Book a table"}
         lede={
           ev
-            ? `${longDate(ev.date)} · ${ev.time}. Send us your details and we'll confirm your table by email or phone, event nights fill up, so the sooner the better.`
-            : "Send us your details and we'll confirm your table by email or phone. For groups of eight or more, tell us in the special requests box and we'll find the best table."
+            ? `${longDate(ev.date)} · ${ev.time}. Send us your details and we’ll confirm your table by email or phone. Event nights fill up, so the sooner the better.`
+            : drinksOnly
+              ? "We’re open to everyone Wednesday to Saturday from 6pm, serving drinks only while the kitchen gets ready. Send us your details and we’ll confirm your table by email or phone."
+              : "Send us your details and we’ll confirm your table by email or phone. For groups of eight or more, tell us in the special requests box and we’ll find the best table."
         }
-        image="diningRoom"
+        image="wine"
       >
         {site.phone && (
         <a href={site.phoneHref} className="btn btn-gold">
@@ -82,7 +85,7 @@ export default async function BookPage({
 
       <Section tone="cream">
         <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr]">
-          <div className="rounded-[var(--radius-lg)] bg-white p-7 shadow-lift md:p-10">
+          <div className="form-panel text-body">
             <h2 className="text-2xl">Your booking request</h2>
             <p className="mb-8 mt-1 text-sm text-muted">Fields marked * are required.</p>
 
@@ -105,11 +108,23 @@ export default async function BookPage({
               type="table"
               submitLabel="Send booking request"
               fields={[
-                { name: "date", label: "Date", type: "date", required: true, half: true, defaultValue: ev?.date },
+                {
+                  name: "date",
+                  label: "Date",
+                  type: "date",
+                  required: true,
+                  half: true,
+                  defaultValue: ev?.date,
+                  notBeforeToday: true,
+                  // Open to the public Wed–Sat; every other day is private hire
+                  openDays: ev ? undefined : [3, 4, 5, 6],
+                  closedDayMessage: "We’re open to everyone Wednesday to Saturday. For other days, please send a private hire enquiry.",
+                  help: ev ? undefined : "Wednesday to Saturday. Other days are for private hire.",
+                },
                 { name: "time", label: "Time", type: "select", required: true, half: true, options: times, defaultValue: ev ? toSlot(ev.time) : undefined },
-                { name: "guests", label: "Number of guests", type: "select", required: true, half: true, options: ["1", "2", "3", "4", "5", "6", "7", "8+ (we'll call you)"] },
+                { name: "guests", label: "Number of guests", type: "select", required: true, half: true, options: ["1", "2", "3", "4", "5", "6", "7", "8 or more"] },
                 { name: "occasion", label: "Occasion (optional)", type: "select", half: true, options: ["Just because", "Birthday", "Anniversary", "Business", "Celebration", "Other"] },
-                { name: "requests", label: "Special requests", type: "textarea", placeholder: "Allergies, high chair, wheelchair access, a table by the fire…" },
+                { name: "requests", label: "Special requests", type: "textarea", placeholder: drinksOnly ? "Wheelchair access, a table by the fire, a group of eight or more…" : "Allergies, high chair, wheelchair access, a table by the fire…" },
                 ...carried,
               ]}
               note={
@@ -122,34 +137,29 @@ export default async function BookPage({
               successTitle="Request received, thank you"
               successBody={
                 ev
-                  ? `We'll confirm your table for ${ev.title} by email or phone as soon as we can. If you don't hear from us within a day, please send us a message.`
-                  : "We'll confirm your table by email or phone as soon as we can. If you don't hear from us within a day, please send us a message."
+                  ? `We’ll confirm your table for ${ev.title} by email or phone as soon as we can. If you don’t hear from us within a day, please send us a message.`
+                  : "We’ll confirm your table by email or phone as soon as we can. If you don’t hear from us within a day, please send us a message."
               }
             />
           </div>
 
           <aside className="space-y-6">
             <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-lg)] shadow-lift">
-              <Photo id="wine" sizes="(max-width: 1024px) 100vw, 40vw" />
+              <Photo id="handpump" sizes="(max-width: 1024px) 100vw, 40vw" />
             </div>
-            <div className="rounded-[var(--radius-md)] bg-white p-6 shadow-soft">
-              <h3 className="text-xl">Opening hours</h3>
-              <dl className="mt-3 space-y-2 text-sm">
-                {site.openingHours.map((h) => (
-                  <div key={h.label} className="flex justify-between gap-4 border-b border-dashed border-black/10 pb-2">
-                    <dt className="font-semibold">{h.label}</dt>
-                    <dd className="text-right text-muted">{h.value}</dd>
-                  </div>
-                ))}
-              </dl>
-              {site.comingSoon.menu && <p className="mt-3 text-sm font-medium text-ink">Serving drinks only for now. Food is coming soon.</p>}
-            </div>
-            <div className="rounded-[var(--radius-md)] bg-white p-6 shadow-soft">
+            <HoursBoard />
+            <div className="border-t-[3px] border-oak pt-5">
               <h3 className="text-xl">Good to know</h3>
               <ul className="mt-3 space-y-2 text-sm text-body">
-                <li>We&rsquo;re open to everyone Wednesday to Saturday from 6pm, and 7 days a week for private bookings.</li>
+                <li>We&rsquo;re open to everyone Wednesday to Saturday from 6pm, and seven days a week for private bookings.</li>
                 <li>Groups of eight or more: let us know in your request so we can find the best table.</li>
-                <li>For private dining and whole-pub hire, see our <a href="/private-dining">Private Dining</a> page.</li>
+                <li>
+                  Monday, Tuesday, Sunday or the whole pub: see{" "}
+                  <Link href="/private-dining" className="font-semibold text-wine underline">
+                    private hire
+                  </Link>
+                  .
+                </li>
               </ul>
             </div>
           </aside>

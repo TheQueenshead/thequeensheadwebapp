@@ -14,13 +14,13 @@ export const attractions: { name: string; distance: string; desc: string; url: s
   {
     name: "Audley End Enchanted Railway",
     distance: "1 mile",
-    desc: "A miniature railway through the woods on the Audley End estate, with woodland trails, den building and seasonal themed train rides. A favourite with families, check the website for open dates.",
+    desc: "A miniature railway through the woods on the Audley End estate, with woodland trails, den building and seasonal themed train rides. A favourite with families; check the website for open dates.",
     url: "https://www.audley-end-railway.co.uk/",
   },
   {
     name: "Saffron Walden",
     distance: "1.5 miles",
-    desc: "The market town next door, with a market in the Market Place every Tuesday and Saturday, and on the Common the largest surviving historic turf maze in England, first recorded in 1699.",
+    desc: "The market town next door, with a market every Tuesday and Saturday. On the Common is the largest surviving historic turf maze in England, first recorded in 1699.",
     url: "https://saffronwalden.gov.uk/services/market/",
   },
   {
@@ -32,7 +32,7 @@ export const attractions: { name: string; distance: string; desc: string; url: s
   {
     name: "Saffron Walden Museum",
     distance: "1.5 miles",
-    desc: "Opened in 1835, one of the oldest purpose-built museums in the country, beside the ruins of the 12th-century Walden Castle.",
+    desc: "One of the oldest purpose-built museums in the country, opened in 1835 beside the ruins of the 12th-century Walden Castle.",
     url: "https://www.saffronwaldenmuseum.org/",
   },
   {
@@ -44,19 +44,19 @@ export const attractions: { name: string; distance: string; desc: string; url: s
   {
     name: "Linton Zoo",
     distance: "6 miles",
-    desc: "A 16-acre conservation zoo in the village of Linton, a good day out with children.",
+    desc: "A 16-acre conservation zoo in the village of Linton, and a good day out with children.",
     url: "https://lintonzoo.com/",
   },
   {
     name: "IWM Duxford",
     distance: "7 miles",
-    desc: "Britain's largest aviation museum, with nearly 200 aircraft across historic hangars on a former RAF airfield.",
+    desc: "Britain’s largest aviation museum, with nearly 200 aircraft across historic hangars on a former RAF airfield.",
     url: "https://www.iwm.org.uk/visits/iwm-duxford",
   },
   {
     name: "Thaxted",
     distance: "10 miles",
-    desc: "A small town with a timber-framed 15th-century Guildhall, the grand church of St John the Baptist and John Webb's Windmill (built 1804, currently closed to visitors for restoration).",
+    desc: "A small town with a timber-framed 15th-century Guildhall, the grand church of St John the Baptist and John Webb’s Windmill (built 1804, currently closed to visitors for restoration).",
     url: "https://thaxted-pc.gov.uk/tourism/places-to-visit/the-windmill/",
   },
   {
@@ -84,13 +84,13 @@ export const walks: { name: string; distance?: string; desc: string; url: string
   },
   {
     name: "Walks from the village",
-    desc: "The parish council's own suggestions: a loop via Catmere End, Howe Wood and Strethall; a short Littlebury Green loop of a couple of miles; and footpaths into Saffron Walden alongside the Audley End park walls.",
+    desc: "The parish council’s own suggestions: a loop via Catmere End, Howe Wood and Strethall; a short Littlebury Green loop of a couple of miles; and footpaths into Saffron Walden alongside the Audley End park walls.",
     url: "https://littlebury.org.uk/walking-in-and-around-littlebury/",
     source: "Littlebury Parish Council",
   },
   {
     name: "Icknield Way Path",
-    desc: "One of Britain's oldest routes passes a few miles west of the village, through Strethall to Great Chesterford, and the Harcamlow Way runs nearby past Audley End.",
+    desc: "One of Britain’s oldest routes passes a few miles west of the village, through Strethall to Great Chesterford, and the Harcamlow Way runs nearby past Audley End.",
     url: "https://icknieldwaypath.co.uk/route/essex/",
     source: "Icknield Way Association",
   },

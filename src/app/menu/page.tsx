@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PageHero, Section, Notice, CTABand } from "@/components/ui";
+import { PageHero, Photo, Section, SectionHead, Notice, CTABand, HoursBoard } from "@/components/ui";
 import MenuTabs from "@/components/MenuTabs";
 import { menus, dietaryKey } from "@/data/menu";
 import NewsletterForm from "@/components/forms/NewsletterForm";
@@ -10,12 +10,12 @@ export const metadata: Metadata = site.comingSoon.menu
   ? {
       title: "Menu: Coming Soon",
       description:
-        "Our new seasonal menu at The Queen's Head, Littlebury is coming soon. Serving drinks only for now; food is coming soon.",
+        "Our new seasonal menu at The Queen’s Head, Littlebury is coming soon. Serving drinks only for now; food is coming soon.",
     }
   : {
       title: "Menu: Food & Drink",
       description:
-        "Spanish tapas, Mediterranean dining and British pub classics at The Queen's Head, Littlebury. Full menu with dietary information.",
+        "Spanish tapas, Mediterranean dining and British pub classics at The Queen’s Head, Littlebury. Full menu with dietary information.",
     };
 
 export default function MenuPage() {
@@ -27,10 +27,9 @@ function MenuComingSoon() {
   return (
     <>
       <PageHero
-        eyebrow="Food & drink"
         title="Food is coming soon"
-        lede="For now we're serving drinks only. Our kitchen is getting ready for a new seasonal menu, and we'll share it here as soon as food is on."
-        image="steak"
+        lede="For now we’re serving drinks only. Our kitchen is getting ready for a new seasonal menu, and we’ll share it here as soon as food is on."
+        image="handpump"
       >
         <Link href="/book" className="btn btn-gold">
           Book a table
@@ -43,42 +42,32 @@ function MenuComingSoon() {
       </PageHero>
 
       <Section tone="cream">
-        <div className="grid gap-10 lg:grid-cols-2">
-          <div className="rounded-[var(--radius-md)] bg-white p-7 shadow-soft">
-            <h2 className="text-2xl">Opening hours</h2>
-            <dl className="mt-5 space-y-3">
-              {site.openingHours.map((h) => (
-                <div key={h.label} className="flex flex-wrap justify-between gap-x-6 border-b border-black/5 pb-3">
-                  <dt className="font-semibold text-ink">{h.label}</dt>
-                  <dd className="text-muted">{h.value}</dd>
-                </div>
-              ))}
-            </dl>
-            <div className="mt-6">
-              <Notice>
-                <p>
-                  <strong>Drinks only for now.</strong> Food is coming soon, and full allergen
-                  information will be published with the new menu.
-                </p>
-              </Notice>
-            </div>
-          </div>
-
-          <div className="rounded-[var(--radius-md)] bg-white p-7 shadow-soft">
-            <h2 className="text-2xl">Be the first to see it</h2>
-            <p className="mb-5 mt-3 text-muted">
-              Join our newsletter and we&rsquo;ll let you know as soon as we start serving food.
-            </p>
+        <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,26rem)_1fr] lg:gap-16">
+          <HoursBoard className="reveal" />
+          <div>
+            <SectionHead
+              title="Be the first to see it"
+              lede="Join our newsletter and we’ll let you know as soon as we start serving food. Full allergen information will be published with the new menu."
+            />
             <NewsletterForm />
+            <div className="mt-10 grid gap-6 sm:grid-cols-[auto_1fr] sm:items-center">
+              <div className="relative aspect-[540/484] w-full overflow-hidden rounded-[var(--radius-md)] shadow-soft sm:w-48">
+                <Photo id="pints" sizes="(max-width: 640px) 90vw, 192px" />
+              </div>
+              <p className="text-body">
+                Until then, the bar is open to everyone Wednesday to Saturday from 6pm. Come in
+                for a pint or a glass of wine by the fire.
+              </p>
+            </div>
           </div>
         </div>
       </Section>
 
       <CTABand
         title="Planning a visit?"
-        text="Send a booking request and we'll confirm your table."
+        text="Send a booking request and we’ll confirm your table."
         primary={{ href: "/book", label: "Book a table" }}
-        secondary={{ href: "/private-dining", label: "Private dining" }}
+        secondary={{ href: "/private-dining", label: "Private hire" }}
       />
     </>
   );
@@ -88,7 +77,6 @@ function FullMenu() {
   return (
     <>
       <PageHero
-        eyebrow="Food & drink"
         title="Cooked from scratch, every day"
         lede="Spanish tapas, Mediterranean dining and British pub classics, small plates made for sharing, generous mains and a few old favourites done properly."
         image="steak"
@@ -146,7 +134,7 @@ function FullMenu() {
 
       <CTABand
         title="Tables go quickly"
-        text="The kitchen is open Wednesday to Saturday from 6pm. Send a booking request and we'll confirm your table."
+        text="The kitchen is open Wednesday to Saturday from 6pm. Send a booking request and we’ll confirm your table."
         primary={{ href: "/book", label: "Book a table" }}
         secondary={{ href: "/private-dining", label: "Feasting menus for groups" }}
       />

@@ -5,11 +5,11 @@
  * marked TODO is a stand-in — replace it and the whole site updates.
  */
 export const site = {
-  name: "The Queen's Head",
-  legalName: "The Queen's Head Inn, Littlebury",
+  name: "The Queen’s Head",
+  legalName: "The Queen’s Head Inn, Littlebury",
   tagline: "A 14th-century inn in the Essex countryside",
   description:
-    "The Queen's Head is a restored 14th-century village pub and inn in Littlebury, near Saffron Walden and Audley End. Good food, a well-kept bar, six cosy bedrooms and a warm welcome.",
+    "The Queen’s Head is a restored 14th-century village pub and inn in Littlebury, near Saffron Walden and Audley End. A well-kept bar, private hire seven days a week, six bedrooms upstairs and a warm welcome.",
   url: "https://www.thequeensheadlittlebury.co.uk",
 
   address: {
@@ -94,7 +94,7 @@ export const site = {
    */
   heroVideo: {
     src: "", // TODO e.g. "/video/hero.mp4"
-    poster: "exteriorEvening", // key from images.ts, shown until the video plays
+    poster: "pubSign", // key from images.ts, shown until the video plays
   },
 
   /**
@@ -108,8 +108,8 @@ export const site = {
   video: {
     type: "mp4" as "mp4" | "youtube" | "vimeo",
     src: "/video/story.mp4",
-    poster: "exteriorEvening", // key from images.ts
-    title: "Welcome to The Queen's Head",
+    poster: "pubSign", // key from images.ts
+    title: "Welcome to The Queen’s Head",
     portrait: true, // true for a vertical (phone / Stories) video, false for widescreen
   },
 
@@ -120,6 +120,18 @@ export const site = {
    * 2024). The whole section stays hidden while this list is empty.
    * e.g. { name: "Sarah M.", source: "Google", rating: 5, text: "…" }
    */
+  /**
+   * PRIVATE HIRE FACTS (Private Hire page)
+   * Each line only appears once it's filled in, so leave anything that
+   * hasn't been confirmed empty.
+   */
+  privateHire: {
+    capacity: "", // TODO e.g. "Up to 40 seated, 80 standing"
+    priceGuide: "", // TODO e.g. "Room hire from £150; food and drinks quoted per event"
+    catering: "", // TODO what's possible while the kitchen is closed, e.g. "You’re welcome to bring in your own caterer"
+    replyWithin: "", // TODO e.g. "48 hours"
+  },
+
   reviews: [] as { name: string; source: string; rating: number; text: string }[],
   // The live Google rating badge, e.g. { score: "4.7", count: "312" }.
   // Hidden while null. Keep it in step with the Google Business Profile.

@@ -51,7 +51,7 @@ export default function MenuTabs({ menus }: { menus: Menu[] }) {
         <div className="grid gap-x-14 gap-y-12 lg:grid-cols-2">
           {menu.sections.map((s) => (
             <section key={s.title} aria-labelledby={`sec-${menu.id}-${s.title}`}>
-              <h3 id={`sec-${menu.id}-${s.title}`} className="gold-rule text-2xl">
+              <h3 id={`sec-${menu.id}-${s.title}`} className="text-2xl">
                 {s.title}
               </h3>
               {s.note && <p className="mt-3 text-sm italic text-muted">{s.note}</p>}

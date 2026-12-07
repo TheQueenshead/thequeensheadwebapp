@@ -69,7 +69,7 @@ export const menus: Menu[] = [
       {
         title: "Sharing Boards",
         items: [
-          { name: "The Queen's Cheese Board", desc: "A selection of cheeses served with crackers, chutney and accompaniments.", price: "14.95", tags: ["V"] },
+          { name: "The Queen’s Cheese Board", desc: "A selection of cheeses served with crackers, chutney and accompaniments.", price: "14.95", tags: ["V"] },
           { name: "Spanish Charcuterie Board", desc: "A selection of Spanish cured meats served with traditional accompaniments.", price: "Please ask" },
           { name: "The Royal Sharing Board", desc: "A generous selection of cheeses, Spanish cured meats and accompaniments.", price: "Please ask" },
         ],
@@ -102,7 +102,7 @@ export const menus: Menu[] = [
           { name: "Mediterranean Mixed Salad", desc: "Mixed leaves, roasted peppers, cucumber and tomatoes, finished with a Mediterranean vinaigrette.", price: "14.95", tags: ["VG"] },
           { name: "Chicken Caesar Salad", desc: "Classic Caesar salad topped with tender grilled chicken breast.", price: "14.95" },
           { name: "Burrata & Tomato Salad", desc: "Creamy burrata served with ripe tomatoes, fresh basil and extra virgin olive oil.", price: "13.95", tags: ["V"] },
-          { name: "Warm Goat's Cheese Salad", desc: "Creamy goat's cheese served with mixed leaves, roasted Mediterranean vegetables and balsamic dressing.", price: "12.95", tags: ["V"] },
+          { name: "Warm Goat’s Cheese Salad", desc: "Creamy goat’s cheese served with mixed leaves, roasted Mediterranean vegetables and balsamic dressing.", price: "12.95", tags: ["V"] },
           { name: "Classic Caesar Salad", desc: "Crisp cos lettuce tossed in Caesar dressing with Parmesan and golden croutons.", price: "10.95" },
         ],
       },
@@ -118,7 +118,7 @@ export const menus: Menu[] = [
       {
         title: "Soup of the Day",
         items: [
-          { name: "Homemade Soup of the Day", desc: "Freshly prepared seasonal soup. Please ask our team for today's selection.", price: "6.95" },
+          { name: "Homemade Soup of the Day", desc: "Freshly prepared seasonal soup. Please ask our team for today’s selection.", price: "6.95" },
         ],
       },
       {

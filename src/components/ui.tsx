@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { img, type ImageKey } from "@/data/images";
+import { site } from "@/data/site";
 
 /* ---------- Photo: next/image wrapper keyed to images.ts ---------- */
 export function Photo({
@@ -29,37 +30,80 @@ export function Photo({
   );
 }
 
-/* ---------- Page hero (inner pages) ---------- */
+/* ---------- Page hero (inner pages) ----------
+   Same language as the homepage: dark ground, the photo set in a framed
+   panel like the pub sign, and the timber band underneath. */
 export function PageHero({
-  eyebrow,
   title,
   lede,
   image,
+  caption,
   children,
 }: {
-  eyebrow?: string;
   title: string;
   lede?: string;
   image?: ImageKey;
+  caption?: string;
   children?: React.ReactNode;
 }) {
   return (
-    <section className="relative isolate overflow-hidden hero-gradient text-white">
-      {image && (
-        <>
-          <div className="absolute inset-0 -z-10">
-            <Photo id={image} sizes="100vw" priority className="hero-photo opacity-40" />
+    <>
+      <section className="relative isolate overflow-hidden bg-ink text-white">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_80%_40%,rgba(232,201,153,0.14),transparent_60%)]"
+        />
+        <div
+          className={`container-site grid items-center gap-10 py-12 md:py-16 ${
+            image ? "md:grid-cols-[1.15fr_1fr] md:gap-14" : ""
+          }`}
+        >
+          <div className="hero-in">
+            <h1 className="max-w-[18ch] text-balance text-4xl leading-[1.05] text-white md:text-[3.5rem]">
+              {title}
+            </h1>
+            {lede && <p className="mt-5 max-w-[56ch] text-pretty text-lg text-white/85">{lede}</p>}
+            {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
           </div>
-          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/70 via-black/40 to-transparent" />
-        </>
+          {image && (
+            <figure className="mx-auto w-full max-w-[420px] md:max-w-none">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-sm)] ring-1 ring-gold/40 ring-offset-8 ring-offset-ink">
+                <Photo id={image} sizes="(max-width: 768px) 90vw, 45vw" priority className="hero-photo" />
+              </div>
+              {caption && <figcaption className="mt-5 text-sm text-white/65">{caption}</figcaption>}
+            </figure>
+          )}
+        </div>
+      </section>
+      <TimberBand />
+    </>
+  );
+}
+
+/* ---------- Opening hours board ----------
+   Painted-board style: the full week, public days in gold, private-hire
+   days muted. Reads straight from site.hours. */
+export function HoursBoard({ className = "" }: { className?: string }) {
+  return (
+    <div className={`rounded-[var(--radius-md)] bg-ink p-7 text-white shadow-lift md:p-9 ${className}`}>
+      <h2 className="text-center text-3xl text-gold">Opening hours</h2>
+      <ul className="mt-6 divide-y divide-white/10 border-y border-white/10">
+        {site.hours.map((h) => {
+          const open = Boolean(h.close);
+          return (
+            <li key={h.day} className="flex items-baseline justify-between gap-4 py-2.5">
+              <span className={`font-display text-lg ${open ? "text-white" : "text-white/60"}`}>{h.day}</span>
+              <span className={`text-sm ${open ? "font-semibold text-gold" : "text-white/60"}`}>
+                {open ? `${h.open} – ${h.close}` : "Private hire"}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+      {site.comingSoon.menu && (
+        <p className="mt-5 text-center text-sm text-white/75">Drinks only for now. Food is coming soon.</p>
       )}
-      <div className="hero-in container-site py-16 md:py-24">
-        {eyebrow && <p className="eyebrow !text-gold mb-3">{eyebrow}</p>}
-        <h1 className="max-w-[16ch] text-4xl text-white md:text-6xl">{title}</h1>
-        {lede && <p className="mt-5 max-w-[60ch] text-lg text-white/85">{lede}</p>}
-        {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
-      </div>
-    </section>
+    </div>
   );
 }
 
@@ -78,8 +122,8 @@ export function Section({
   const tones = {
     cream: "bg-cream",
     white: "bg-white",
-    ink: "bg-ink text-white [&_h2]:text-white [&_h3]:text-white [&_.eyebrow]:!text-gold",
-    wine: "bg-wine text-white [&_h2]:text-white [&_h3]:text-white [&_.eyebrow]:!text-gold",
+    ink: "bg-ink text-white [&_h2]:text-white [&_h3]:text-white",
+    wine: "bg-wine text-white [&_h2]:text-white [&_h3]:text-white",
   };
   return (
     <section id={id} className={`py-16 md:py-24 ${tones[tone]} ${className}`}>
@@ -89,23 +133,20 @@ export function Section({
 }
 
 export function SectionHead({
-  eyebrow,
   title,
   lede,
   center = false,
   light = false,
 }: {
-  eyebrow?: string;
   title: string;
   lede?: string;
   center?: boolean;
   light?: boolean;
 }) {
   return (
-    <div className={`reveal mb-12 max-w-[680px] ${center ? "mx-auto text-center" : ""}`}>
-      {eyebrow && <p className="eyebrow mb-3">{eyebrow}</p>}
-      <h2 className={`gold-rule text-3xl md:text-[2.6rem] ${center ? "center" : ""}`}>{title}</h2>
-      {lede && <p className={`mt-5 text-lg ${light ? "text-white/80" : "text-muted"}`}>{lede}</p>}
+    <div className={`reveal mb-10 max-w-[680px] ${center ? "mx-auto text-center" : ""}`}>
+      <h2 className="text-balance text-3xl md:text-[2.6rem]">{title}</h2>
+      {lede && <p className={`mt-4 text-pretty text-lg ${light ? "text-white/80" : "text-muted"}`}>{lede}</p>}
     </div>
   );
 }
@@ -140,15 +181,13 @@ export function ImageTile({
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
       <div className="absolute inset-x-0 bottom-0 p-6 text-white">
-        {subtitle && (
-          <p className="mb-1 text-xs font-semibold uppercase tracking-[0.16em] text-gold">{subtitle}</p>
-        )}
         <h3 className="flex items-center gap-2 text-2xl text-white">
           {title}
           <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">
             →
           </span>
         </h3>
+        {subtitle && <p className="mt-1 text-sm text-white/80">{subtitle}</p>}
       </div>
     </Link>
   );
@@ -199,7 +238,7 @@ export function Card({
   className?: string;
 }) {
   return (
-    <div className={`lift rounded-[var(--radius-md)] border border-black/5 bg-white p-7 shadow-soft ${className}`}>
+    <div className={`border-t-[3px] border-oak pt-5 ${className}`}>
       {children}
     </div>
   );
@@ -208,8 +247,39 @@ export function Card({
 /* ---------- Scope note (things the client should know) ---------- */
 export function Notice({ children }: { children: React.ReactNode }) {
   return (
-    <div className="rounded-[var(--radius-sm)] border-l-4 border-wine bg-cream px-5 py-4 text-sm">
+    <div className="rounded-[var(--radius-sm)] bg-wine/[0.06] px-5 py-4 text-sm text-body">
       {children}
+    </div>
+  );
+}
+
+/* ---------- Timber band ----------
+   The building's own pattern: close-studded oak framing with limewashed
+   panels between, as on the front of the Queen's Head. Used as a divider
+   in place of decorative rules. */
+export function TimberBand({ className = "" }: { className?: string }) {
+  return <div aria-hidden="true" className={`timber-band ${className}`} />;
+}
+
+/* ---------- Form panel ----------
+   Every form sits on the same panel: white, a heavy oak rail along the top
+   like the beam over a doorway, and a hairline border instead of a shadow. */
+export function FormPanel({
+  children,
+  className = "",
+  title,
+  lede,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  title?: string;
+  lede?: string;
+}) {
+  return (
+    <div className={`form-panel ${className}`}>
+      {title && <h2 className="text-2xl">{title}</h2>}
+      {lede && <p className="mt-1 text-sm text-muted">{lede}</p>}
+      <div className={title || lede ? "mt-7" : ""}>{children}</div>
     </div>
   );
 }

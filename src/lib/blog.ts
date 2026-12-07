@@ -40,7 +40,7 @@ export function getPosts(): Post[] {
         title: data.title,
         date: data.date,
         excerpt: data.excerpt,
-        image: (data.image ?? "exteriorDay") as ImageKey,
+        image: (data.image ?? "pubSign") as ImageKey,
         category: data.category ?? "News",
         content,
         draft: data.draft === true,
