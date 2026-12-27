@@ -3,10 +3,12 @@ import localFont from "next/font/local";
 import "./globals.css";
 import "./classic.css";
 import "./guidebook.css";
+import "./cookies.css";
 import { site } from "@/data/site";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import CookieBanner from "@/components/CookieBanner";
 import JsonLd from "@/components/JsonLd";
 import RevealOnScroll from "@/components/RevealOnScroll";
 import { hasBlog } from "@/lib/blog";
@@ -61,6 +63,7 @@ export default function RootLayout({
         <a href="#main" className="skip-link">
           Skip to main content
         </a>
+        <CookieBanner />
         <Header showBlog={showBlog} />
         <main id="main" className="flex-1">
           {children}

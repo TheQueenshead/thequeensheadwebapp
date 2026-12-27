@@ -1,10 +1,15 @@
 import { site } from "@/data/site";
+import HoldBack from "./HoldBack";
 
 export default function MapEmbed({ className = "" }: { className?: string }) {
   return (
-    <div className={`relative overflow-hidden rounded-[var(--radius-lg)] border border-black/8 bg-plaster shadow-lift ${className}`}>
-      {/* Shows through until the map loads, or if it's blocked */}
-      <div className="absolute inset-0 grid place-items-center p-8 text-center">
+    <div
+      data-embed
+      tabIndex={-1}
+      className={`relative h-[380px] overflow-hidden rounded-[var(--radius-lg)] border border-black/8 bg-plaster shadow-lift lg:h-[520px] ${className}`}
+    >
+      {/* Shows until the map is allowed to load, or if it's blocked */}
+      <div className="absolute inset-0 grid place-content-center gap-6 p-8 text-center">
         <div>
           <p className="font-display text-xl text-ink">
             {site.address.line1}, {site.address.town}, {site.address.postcode}
@@ -18,15 +23,17 @@ export default function MapEmbed({ className = "" }: { className?: string }) {
             Open in Google Maps
           </a>
         </div>
+        <HoldBack host="google.com" who="Google Maps" label="Show the map here">
+          <iframe
+            src={site.map.embedSrc}
+            title={`Map showing ${site.legalName}`}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+            className="absolute inset-0 block h-full w-full border-0"
+          />
+        </HoldBack>
       </div>
-      <iframe
-        src={site.map.embedSrc}
-        title={`Map showing ${site.legalName}`}
-        loading="lazy"
-        referrerPolicy="no-referrer-when-downgrade"
-        allowFullScreen
-        className="relative block h-[380px] w-full border-0 lg:h-[520px]"
-      />
     </div>
   );
 }

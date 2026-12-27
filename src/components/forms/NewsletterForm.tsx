@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import Turnstile, { turnstileSiteKey } from "./Turnstile";
 
@@ -94,7 +95,8 @@ export default function NewsletterForm({ compact = false }: { compact?: boolean 
       )}
       {!compact && (
         <p className="text-xs text-muted">
-          Occasional news, seasonal menus and events. Unsubscribe any time.
+          Occasional news, seasonal menus and events. Unsubscribe any time. See our{" "}
+          <Link href="/privacy" className="underline">privacy policy</Link>.
         </p>
       )}
     </form>

@@ -1,0 +1,44 @@
+/* =========================================================
+   COOKIES: the banner, and what shows before a map or
+   another website is allowed to load
+   ========================================================= */
+.ck {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 60;
+  background: var(--color-oxblood);
+  color: #fff;
+  border-top: 1px solid var(--color-gold-dark);
+  box-shadow: inset 0 4px 0 var(--color-oxblood), inset 0 5px 0 rgba(216, 181, 124, 0.45);
+}
+.ck:focus { outline: none; }
+.ck-in {
+  max-width: 1180px;
+  margin-inline: auto;
+  padding: 1.4rem clamp(1.25rem, 4vw, 3rem) calc(1.15rem + env(safe-area-inset-bottom));
+  display: grid;
+  gap: 1rem 3rem;
+}
+.ck h2 { color: var(--color-gold); font-size: 1.75rem; }
+.ck p { margin-top: 0.35rem; max-width: 62ch; font-size: 0.95rem; line-height: 1.5; text-wrap: pretty; }
+.ck a { font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
+.ck-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.ck-buttons .btn { min-height: 48px; }
+/* Room to scroll, so the banner never hides the end of the page */
+html:has(.ck) { scroll-padding-bottom: 17rem; }
+body:has(.ck) { padding-bottom: 15rem; }
+@media (min-width: 800px) {
+  .ck-in { grid-template-columns: 1fr auto; align-items: center; }
+  .ck-buttons { grid-template-columns: 9rem 9rem; }
+  html:has(.ck) { scroll-padding-bottom: 10rem; }
+  body:has(.ck) { padding-bottom: 10rem; }
+}
+
+[data-embed]:focus { outline: none; }
+.held { display: grid; justify-items: center; gap: 0.75rem; text-align: center; }
+.held p { font-size: 0.875rem; color: var(--color-body); }
+
+/* In the guidebook panel */
+.gb-map > .held,
+.gb-site .held { align-content: center; padding: 1.5rem; height: 100%; background: var(--color-plaster); }
+.gb-map > .held { min-height: inherit; }

@@ -3,6 +3,8 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Place } from "@/data/local";
+import HoldBack from "./HoldBack";
+import { useAllowed } from "@/lib/consent";
 
 /**
  * The pub's guidebook: a panel that slides up over the page, so people can
@@ -84,6 +86,7 @@ export default function Guidebook({ places }: { places: Place[] }) {
   };
 
   const place = index === null ? null : places[index];
+  const allowed = useAllowed(place ? host(place.url) : "");
   const turn = (step: number) => index !== null && places[index + step];
   const title = place?.name.replace(" & Gardens", "");
 
@@ -141,19 +144,21 @@ export default function Guidebook({ places }: { places: Place[] }) {
                 <span>{host(place.url)}</span>
                 <a href={place.url} target="_blank" rel="noopener noreferrer">Open in a new tab</a>
               </p>
-              <div>
-                <span role="status">{loaded !== place.url && `Opening ${host(place.url)}…`}</span>
-                {/* No "allow-top-navigation": the site inside can't take over the page */}
-                <iframe
-                  src={place.url}
-                  title={`${title}: ${host(place.url)}`}
-                  sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"
-                  referrerPolicy="strict-origin-when-cross-origin"
-                  onLoad={() => {
-                    pages.current += 1;
-                    setLoaded(place.url);
-                  }}
-                />
+              <div data-embed tabIndex={-1}>
+                <span role="status">{allowed && loaded !== place.url && `Opening ${host(place.url)}…`}</span>
+                <HoldBack host={host(place.url)} who={host(place.url)} label="Open it here">
+                  {/* No "allow-top-navigation": the site inside can't take over the page */}
+                  <iframe
+                    src={place.url}
+                    title={`${title}: ${host(place.url)}`}
+                    sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    onLoad={() => {
+                      pages.current += 1;
+                      setLoaded(place.url);
+                    }}
+                  />
+                </HoldBack>
               </div>
             </div>
           ) : (
@@ -192,8 +197,10 @@ export default function Guidebook({ places }: { places: Place[] }) {
                   )}
                 </div>
                 {place.mapTo && (
-                  <div className="gb-map">
-                    <iframe src={route(place.mapTo)} title={`Map of the way from the pub to ${title}`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+                  <div className="gb-map" data-embed tabIndex={-1}>
+                    <HoldBack host="google.com" who="Google Maps" label="Show the way on a map">
+                      <iframe src={route(place.mapTo)} title={`Map of the way from the pub to ${title}`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+                    </HoldBack>
                   </div>
                 )}
               </div>

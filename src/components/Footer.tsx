@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Logo from "./Logo";
+import { CookieChoices } from "./CookieBanner";
 import NewsletterForm from "./forms/NewsletterForm";
 import { site } from "@/data/site";
 import { footerNav } from "@/data/nav";
@@ -85,10 +86,14 @@ export default function Footer({ showBlog = true }: { showBlog?: boolean }) {
           <p>
             © {year} {site.legalName}. All rights reserved.
           </p>
-          <p className="flex gap-4">
+          <div className="flex flex-wrap gap-x-4 gap-y-2">
             <Link href="/privacy" className="hover:text-white">
               Privacy
             </Link>
+            <Link href="/cookies" className="hover:text-white">
+              Cookies
+            </Link>
+            <CookieChoices className="hover:text-white" />
             <Link href="/accessibility" className="hover:text-white">
               Accessibility
             </Link>
@@ -98,7 +103,7 @@ export default function Footer({ showBlog = true }: { showBlog?: boolean }) {
                 Attable
               </a>
             </span>
-          </p>
+          </div>
         </div>
       </div>
     </footer>

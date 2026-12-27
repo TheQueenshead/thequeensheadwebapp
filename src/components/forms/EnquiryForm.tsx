@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import type { EnquiryType } from "@/lib/enquiries";
 import Turnstile, { turnstileSiteKey } from "./Turnstile";
@@ -161,7 +162,8 @@ export default function EnquiryForm({
           {status === "sending" ? "Sending…" : submitLabel}
         </button>
         <p className="text-sm text-muted">
-          We&rsquo;ll only use your details to respond to this enquiry.
+          We&rsquo;ll only use your details to respond to this enquiry. See our{" "}
+          <Link href="/privacy" className="underline">privacy policy</Link>.
         </p>
       </div>
     </form>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { PageHero, Section } from "@/components/ui";
 import { site } from "@/data/site";
 
@@ -8,7 +9,7 @@ export const metadata: Metadata = {
   robots: { index: false },
 };
 
-/** TEMPLATE — have the client review before launch. */
+/** TEMPLATE — have the client review before launch. Change the date below when the wording changes. */
 export default function PrivacyPage() {
   return (
     <>
@@ -18,6 +19,8 @@ export default function PrivacyPage() {
           <p>
             <strong>{site.legalName}</strong> (&ldquo;we&rdquo;) respects your privacy. This
             policy explains what information we collect through this website and how we use it.
+            You can reach us at {site.address.line1}, {site.address.town}, {site.address.county}{" "}
+            {site.address.postcode}, or at <a href={`mailto:${site.email}`}>{site.email}</a>.
           </p>
           <h2>What we collect</h2>
           <p>
@@ -26,20 +29,47 @@ export default function PrivacyPage() {
             name, email address, phone number and the content of your message. When you join
             our newsletter we collect your email address and, optionally, your first name.
           </p>
-          <h2>How we use it</h2>
           <p>
-            We use enquiry details only to respond to and fulfil your request. Newsletter
-            details are used only to send you our newsletter, which you can unsubscribe from at
-            any time using the link in every email. We do not sell or share your information
-            with third parties for marketing.
+            When you send a form we also use your internet (IP) address to block spam.
           </p>
-          <h2>Who processes it</h2>
+          <h2>How we use it, and why we&rsquo;re allowed to</h2>
+          <ul>
+            <li>
+              <strong>Enquiries:</strong> to reply to you and arrange what you&rsquo;ve asked for.
+              We do this because you&rsquo;ve asked us to, and because it&rsquo;s in our legitimate
+              interests to answer people who contact us.
+            </li>
+            <li>
+              <strong>Job applications:</strong> to consider you for a role. This is in our
+              legitimate interests as an employer.
+            </li>
+            <li>
+              <strong>Newsletter:</strong> to send you our news, with your consent. You can
+              unsubscribe at any time using the link in every email.
+            </li>
+            <li>
+              <strong>Spam checks:</strong> to keep our forms safe, which is in our legitimate
+              interests.
+            </li>
+          </ul>
+          <p>We don&rsquo;t sell your information or share it with anyone for their marketing.</p>
+          <h2>Who handles it for us</h2>
+          <ul>
+            <li>Resend delivers our enquiry and newsletter emails.</li>
+            <li>Vercel hosts this website.</li>
+            <li>Cloudflare checks that forms are sent by people, not spam robots.</li>
+          </ul>
           <p>
-            Enquiry and newsletter emails are delivered by Resend (resend.com), acting as our
-            data processor. This website is hosted by Vercel. Both operate under GDPR-compliant
-            terms. Embedded Google Maps may set cookies governed by Google&rsquo;s privacy policy. If
-            you open another organisation&rsquo;s website inside our local guide, that site&rsquo;s own
-            privacy and cookie policies apply.
+            These are US companies, so your details may be handled outside the UK. When they are,
+            they&rsquo;re covered by the safeguards in each company&rsquo;s data protection terms.
+          </p>
+          <h2>Cookies, maps and other websites</h2>
+          <p>
+            We don&rsquo;t track you around this website. Google Maps, and other
+            organisations&rsquo; websites shown in our local guide, only load if you accept cookies
+            or ask to see them. Once open, their own privacy and cookie policies apply. Our{" "}
+            <Link href="/cookies">cookie policy</Link> lists everything and lets you change your
+            choice.
           </p>
           <h2>How long we keep it</h2>
           <p>
@@ -48,12 +78,17 @@ export default function PrivacyPage() {
           </p>
           <h2>Your rights</h2>
           <p>
-            You can ask to see, correct or delete the personal information we hold about you
-            at any time by emailing <a href={`mailto:${site.email}`}>{site.email}</a>. If
-            you&rsquo;re unhappy with how we&rsquo;ve handled your data you can complain to the
-            Information Commissioner&rsquo;s Office (ico.org.uk).
+            You can ask to see, correct, move or delete the personal information we hold about you,
+            or object to or limit how we use it, by emailing{" "}
+            <a href={`mailto:${site.email}`}>{site.email}</a>. Where we rely on your consent, you
+            can withdraw it at any time. If you&rsquo;re unhappy with how we&rsquo;ve handled your
+            data, please tell us first so we can put it right. You can also complain to the{" "}
+            <a href="https://ico.org.uk/make-a-complaint/" target="_blank" rel="noopener noreferrer">
+              Information Commissioner&rsquo;s Office
+            </a>
+            .
           </p>
-          <p className="text-sm text-muted">Last updated: {new Date().toLocaleDateString("en-GB", { month: "long", year: "numeric" })}.</p>
+          <p className="text-sm text-muted">Last updated: December 2026.</p>
         </div>
       </Section>
     </>
