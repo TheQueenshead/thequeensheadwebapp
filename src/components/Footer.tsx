@@ -8,11 +8,11 @@ import { SocialLinks } from "./SocialLinks";
 export default function Footer({ showBlog = true }: { showBlog?: boolean }) {
   const year = new Date().getFullYear();
   return (
-    <footer className="bg-ink text-white/80">
+    <footer className="bg-oxblood text-white">
       <div className="container-site grid gap-10 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
         <div>
-          <Logo light />
-          <p className="mt-5 max-w-[36ch] text-pretty text-sm leading-relaxed text-white/65">
+          <Logo />
+          <p className="mt-5 max-w-[36ch] text-pretty text-sm leading-relaxed text-white">
             {site.comingSoon.menu
               ? "A restored 14th-century inn in the heart of Littlebury. A well-kept bar, private hire seven days a week and a warm Essex welcome."
               : "A restored 14th-century inn in the heart of Littlebury. Good food, good drink, six cosy bedrooms and a warm Essex welcome."}
@@ -21,13 +21,13 @@ export default function Footer({ showBlog = true }: { showBlog?: boolean }) {
         </div>
 
         <div>
-          <h2 className="mb-4 font-body text-xs font-semibold uppercase tracking-[0.14em] text-gold">
+          <h2 className="mb-4 font-display text-2xl text-gold">
             Visit
           </h2>
           <ul className="space-y-2.5 text-sm">
             {footerNav.visit.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="text-white/80 hover:text-gold">
+                <Link href={l.href} className="text-white hover:text-gold">
                   {l.label}
                 </Link>
               </li>
@@ -36,13 +36,13 @@ export default function Footer({ showBlog = true }: { showBlog?: boolean }) {
         </div>
 
         <div>
-          <h2 className="mb-4 font-body text-xs font-semibold uppercase tracking-[0.14em] text-gold">
+          <h2 className="mb-4 font-display text-2xl text-gold">
             More
           </h2>
           <ul className="space-y-2.5 text-sm">
             {footerNav.more.filter((l) => showBlog || l.href !== "/blog").map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="text-white/80 hover:text-gold">
+                <Link href={l.href} className="text-white hover:text-gold">
                   {l.label}
                 </Link>
               </li>
@@ -51,10 +51,10 @@ export default function Footer({ showBlog = true }: { showBlog?: boolean }) {
         </div>
 
         <div>
-          <h2 className="mb-4 font-body text-xs font-semibold uppercase tracking-[0.14em] text-gold">
+          <h2 className="mb-4 font-display text-2xl text-gold">
             Find us
           </h2>
-          <address className="not-italic text-sm leading-relaxed text-white/80">
+          <address className="not-italic text-sm leading-relaxed text-white">
             {site.legalName}
             <br />
             {site.address.line1}, {site.address.town}
@@ -73,15 +73,15 @@ export default function Footer({ showBlog = true }: { showBlog?: boolean }) {
               {site.email}
             </a>
           </address>
-          <h2 className="mb-3 mt-7 font-body text-xs font-semibold uppercase tracking-[0.14em] text-gold">
+          <h2 className="mb-3 mt-7 font-display text-2xl text-gold">
             Newsletter
           </h2>
           <NewsletterForm compact />
         </div>
       </div>
 
-      <div className="border-t border-white/15">
-        <div className="container-site flex flex-wrap items-center justify-between gap-3 py-6 text-xs text-white/55">
+      <div className="border-t border-gold/40">
+        <div className="container-site flex flex-wrap items-center justify-between gap-3 py-6 text-xs text-white">
           <p>
             © {year} {site.legalName}. All rights reserved.
           </p>

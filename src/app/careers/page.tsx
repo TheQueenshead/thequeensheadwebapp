@@ -30,20 +30,22 @@ export default function CareersPage() {
       {vacancies.length > 0 && (
         <Section tone="white">
           <SectionHead title="Current openings" />
-          <div className="reveal-stagger grid gap-10 lg:grid-cols-2">
+          <div className="reveal-stagger grid gap-10 lg:grid-cols-3">
             {vacancies.map((v) => (
               <Card key={v.title}>
                 <div className="flex flex-wrap items-baseline justify-between gap-3">
                   <h3 className="text-2xl">{v.title}</h3>
-                  <p className="font-display text-lg text-wine">{v.pay}</p>
+                  {v.pay && <p className="font-display text-lg text-wine">{v.pay}</p>}
                 </div>
-                <p className="mt-1 text-sm text-muted">{v.type}</p>
+                {v.type && <p className="mt-1 text-sm text-muted">{v.type}</p>}
                 <p className="mt-4 text-body">{v.summary}</p>
-                <ul className="mt-4 space-y-1.5 text-sm text-body">
-                  {v.responsibilities.map((r) => (
-                    <li key={r}>{r}</li>
-                  ))}
-                </ul>
+                {v.responsibilities.length > 0 && (
+                  <ul className="mt-4 space-y-1.5 text-sm text-body">
+                    {v.responsibilities.map((r) => (
+                      <li key={r}>{r}</li>
+                    ))}
+                  </ul>
+                )}
                 <a href="#apply" className="btn btn-outline btn-sm mt-6">
                   Apply for this role
                 </a>

@@ -31,7 +31,7 @@ export default function GiftCardsPage() {
         <div className="grid items-start gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
           <div>
             <SectionHead title="How it works" />
-            <ol className="reveal border-t-[3px] border-oak">
+            <ol className="reveal border-t border-wine">
               {[
                 ["Tell us the amount", "Let us know the value you’d like and who it’s for."],
                 ["We get in touch", "We’ll confirm and take payment over the phone or by bank transfer."],

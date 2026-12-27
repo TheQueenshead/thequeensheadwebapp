@@ -1,22 +1,24 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import "./classic.css";
 import { site } from "@/data/site";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { TimberBand } from "@/components/ui";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import JsonLd from "@/components/JsonLd";
 import RevealOnScroll from "@/components/RevealOnScroll";
 import { hasBlog } from "@/lib/blog";
 
 // Brand fonts, self-hosted (variable weight) — no Google request, faster, GDPR-friendly.
-const fraunces = localFont({
+// Caslon: the type English inns and coach bills were printed in, and the closest
+// match to the lettering on the pub's own posters.
+const caslon = localFont({
   src: [
-    { path: "../fonts/fraunces.woff2", style: "normal", weight: "100 900" },
-    { path: "../fonts/fraunces-italic.woff2", style: "italic", weight: "100 900" },
+    { path: "../fonts/caslon-condensed.woff2", style: "normal", weight: "400 700" },
+    { path: "../fonts/caslon-condensed-italic.woff2", style: "italic", weight: "400 700" },
   ],
-  variable: "--font-fraunces",
+  variable: "--font-caslon",
   display: "swap",
 });
 
@@ -53,7 +55,7 @@ export default function RootLayout({
   // Hide the Blog links while every post is a draft
   const showBlog = hasBlog();
   return (
-    <html lang="en-GB" className={`${fraunces.variable} ${workSans.variable}`}>
+    <html lang="en-GB" className={`${caslon.variable} ${workSans.variable}`}>
       <body className="min-h-screen flex flex-col">
         <a href="#main" className="skip-link">
           Skip to main content
@@ -62,7 +64,6 @@ export default function RootLayout({
         <main id="main" className="flex-1">
           {children}
         </main>
-        <TimberBand />
         <Footer showBlog={showBlog} />
         <WhatsAppButton />
         <JsonLd />

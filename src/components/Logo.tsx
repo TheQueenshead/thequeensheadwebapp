@@ -1,14 +1,14 @@
 import Link from "next/link";
+import Crown from "./classic/Crown";
 
 /**
- * Text-and-monogram logo built from the brand system. Once the client
- * supplies a logo file, swap the inner markup for an <Image />.
+ * The name as it appears on the pub's own posters: crown, Caslon, and
+ * Littlebury between two rules. If the client supplies a logo file, swap the
+ * inner markup for an <Image />.
  */
 export default function Logo({
-  light = false,
   className = "",
 }: {
-  light?: boolean;
   className?: string;
 }) {
   return (
@@ -17,27 +17,10 @@ export default function Logo({
       aria-label="Home: The Queen’s Head, Littlebury"
       className={`flex items-center gap-2 no-underline sm:gap-3 hover:no-underline ${className}`}
     >
-      <span
-        aria-hidden="true"
-        className="grid h-10 w-10 shrink-0 place-items-center rounded-full max-[359px]:hidden sm:h-11 sm:w-11 border-2 border-gold bg-wine font-display text-lg font-semibold text-gold"
-      >
-        Q
-      </span>
-      <span className="leading-none whitespace-nowrap">
-        <span
-          className={`block font-display text-[1.15rem] font-semibold sm:text-[1.35rem] ${
-            light ? "text-white" : "text-ink"
-          }`}
-        >
-          The Queen&rsquo;s Head
-        </span>
-        <span
-          className={`mt-1 hidden text-[0.75rem] font-medium uppercase tracking-[0.12em] sm:block ${
-            light ? "text-gold" : "text-muted"
-          }`}
-        >
-          Littlebury · Est. 14th Century
-        </span>
+      <Crown className="h-6 w-auto shrink-0 text-gold sm:h-7" />
+      <span className="leading-none whitespace-nowrap text-white">
+        <span className="block font-display text-[1.35rem] font-medium sm:text-[1.6rem]">The Queen&rsquo;s Head</span>
+        <span className="qh-lockup-place">Littlebury</span>
       </span>
     </Link>
   );

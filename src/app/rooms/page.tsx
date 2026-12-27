@@ -28,7 +28,7 @@ function RoomsComingSoon() {
     <>
       <PageHero
         title="Rooms above the pub"
-        lede="Six bedrooms upstairs at a 14th-century inn. Our room pages are coming soon; until then, send us your dates and we’ll tell you what’s free."
+        lede="Our six en-suite bedrooms are now open, upstairs at a 14th-century inn. Send us your dates and we’ll tell you what’s free."
       >
         <a href="#enquire" className="btn btn-gold">
           Check availability
@@ -96,7 +96,7 @@ function FullRooms() {
       </PageHero>
 
       <Section tone="cream">
-        <dl className="reveal mb-14 grid gap-6 sm:grid-cols-3 sm:gap-0 sm:divide-x-[6px] sm:divide-oak">
+        <dl className="reveal mb-14 grid gap-6 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-wine">
           {[
             { k: "Check-in", v: roomsInfo.checkIn },
             { k: "Check-out", v: roomsInfo.checkOut },
@@ -109,7 +109,7 @@ function FullRooms() {
           ))}
         </dl>
 
-        <ol className="border-t-[6px] border-oak">
+        <ol className="border-t border-wine">
           {rooms.map((r) => (
             <li
               key={r.slug}

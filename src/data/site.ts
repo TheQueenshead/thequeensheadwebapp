@@ -75,10 +75,26 @@ export const site = {
     { day: "Saturday", open: "18:00", close: "close" },
     { day: "Sunday", open: "Private bookings", close: "" },
   ],
+  /**
+   * SPECIAL DAYS (bank holidays, Christmas, private closures)
+   * These override the normal week above, everywhere on the site, and
+   * disappear once they've passed. Leave open/close out for a closed day.
+   * Source: the pub's Christmas opening hours poster, 17 December 2026.
+   */
+  specialHours: [
+    { date: "2026-12-26", name: "Boxing Day" },
+    { date: "2026-12-27" },
+    { date: "2026-12-28" },
+    { date: "2026-12-29" },
+    { date: "2026-12-30" },
+    { date: "2026-12-31", name: "New Year’s Eve", open: "14:00", close: "19:00" },
+    { date: "2027-01-01", name: "New Year’s Day", open: "14:00", close: "19:00" },
+  ] as { date: string; name?: string; open?: string; close?: string }[],
+
   // Shown on the home, contact, book and menu pages. While
   // comingSoon.menu is true the site adds "drinks only, food coming soon".
   openingHours: [
-    { label: "Open to all", value: "Wed – Sat, 18:00 – close" },
+    { label: "Open to all", value: "Wed to Sat, 6pm till late" },
     { label: "Private bookings", value: "7 days a week" },
   ],
 

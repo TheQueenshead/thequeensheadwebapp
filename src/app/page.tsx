@@ -11,8 +11,8 @@ import { rooms } from "@/data/rooms";
 import { events } from "@/data/events";
 import { upcoming, eventDateParts } from "@/lib/events";
 
-// Re-render once a day so past events disappear without a redeploy
-export const revalidate = 86400;
+// Re-render every hour so past dates disappear without a redeploy
+export const revalidate = 3600;
 
 export default function HomePage() {
   if (site.comingSoon.home) return <ComingSoonLanding />;
@@ -30,7 +30,7 @@ export default function HomePage() {
           <h1 className="max-w-[14ch] text-5xl leading-[1.02] text-white md:text-7xl">
             A 14th-century inn with a very warm welcome
           </h1>
-          <p className="mt-6 max-w-[54ch] text-lg text-white/85 md:text-xl">
+          <p className="mt-6 max-w-[54ch] text-lg text-white md:text-xl">
             Good food, good drink and six cosy bedrooms, a mile from Audley End
             and a world away from the everyday.
           </p>
@@ -132,7 +132,7 @@ export default function HomePage() {
               <Link
                 key={r.slug}
                 href={`/rooms#${r.slug}`}
-                className="group block border-t-[3px] border-oak pt-5 no-underline hover:no-underline"
+                className="group block border-t border-wine pt-5 no-underline hover:no-underline"
               >
                 <div>
                   <div className="flex items-baseline justify-between gap-3">

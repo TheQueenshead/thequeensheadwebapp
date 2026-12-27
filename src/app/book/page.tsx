@@ -148,7 +148,7 @@ export default async function BookPage({
               <Photo id="handpump" sizes="(max-width: 1024px) 100vw, 40vw" />
             </div>
             <HoursBoard />
-            <div className="border-t-[3px] border-oak pt-5">
+            <div className="border-t border-wine pt-5">
               <h3 className="text-xl">Good to know</h3>
               <ul className="mt-3 space-y-2 text-sm text-body">
                 <li>We&rsquo;re open to everyone Wednesday to Saturday from 6pm, and seven days a week for private bookings.</li>

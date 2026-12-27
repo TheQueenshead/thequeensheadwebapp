@@ -78,7 +78,7 @@ export default function GalleryGrid({ items }: { items: GalleryItem[] }) {
         </div>
       )}
 
-      <ul ref={gridRef} className="reveal-stagger grid grid-cols-2 gap-3 md:grid-cols-4 md:auto-rows-[220px]">
+      <ul ref={gridRef} className="reveal-stagger grid grid-flow-dense grid-cols-2 gap-3 md:grid-cols-4 md:auto-rows-[220px]">
         {visible.map((item, i) => {
           const { src, alt } = item;
           return (
@@ -144,7 +144,7 @@ export default function GalleryGrid({ items }: { items: GalleryItem[] }) {
                 className="object-contain"
               />
             </div>
-            <figcaption className="mt-3 text-center text-sm text-white/80">
+            <figcaption className="mt-3 text-center text-sm text-white">
               {visible[open].caption ?? visible[open].alt}
               {visible[open].href && (
                 <a

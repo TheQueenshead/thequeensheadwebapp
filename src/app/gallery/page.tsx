@@ -33,7 +33,7 @@ export default async function GalleryPage() {
             ? "Straight from our Instagram, the pub, the food, the people and whatever’s been happening lately."
             : "The pub, the bar, the people and the countryside on our doorstep."
         }
-        image="barInterior"
+        image="pints"
       >
         {fromInstagram && (
           <a href={site.social.instagram} target="_blank" rel="noopener noreferrer" className="btn btn-gold">

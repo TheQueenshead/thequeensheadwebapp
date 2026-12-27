@@ -33,6 +33,8 @@ export type Event = {
   poster?: string; // path in /public, e.g. "/images/events/my-poster.jpg"
   posterAlt?: string;
   bookable?: boolean;
+  /** Someone else takes the bookings, e.g. a workshop leader */
+  bookVia?: { label: string; href: string };
 };
 
 export const events: Event[] = [
@@ -45,6 +47,15 @@ export const events: Event[] = [
     poster: "/images/events/black-velvet-band-2026-11-07.jpg",
     posterAlt: "Poster: The Black Velvet Band with special guests Rosie and Seamus, Tony Pitts and Frank Corr, at the Queen’s Head, Littlebury, Saturday November 7th, 8.30pm",
     bookable: true,
+  },
+  {
+    slug: "acting-workshop-2027-01-07",
+    title: "Acting Workshop with Aaron Fontaine",
+    date: "2027-01-07",
+    time: "6.30pm to 9pm",
+    desc: "An evening of theatre and screen acting with professional actor and director Aaron Fontaine, whose credits include Hollyoaks, The Outpost and The Ark. No acting experience needed.",
+    price: "£20 per person",
+    bookVia: { label: "Email Aaron to book", href: "mailto:AaronFontaine1@outlook.com?subject=Acting%20workshop%20at%20The%20Queen%E2%80%99s%20Head" },
   },
 ];
 
