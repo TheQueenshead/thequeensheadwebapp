@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Crown from "./Crown";
+import Guidebook from "@/components/Guidebook";
 import { attractions } from "@/data/local";
 
 /**
@@ -14,6 +15,8 @@ const DIRECTION: Record<string, string> = {
   "IWM Duxford": "Nearly 200 aircraft on a former RAF airfield",
   Cambridge: "The colleges, the Backs and the river",
 };
+
+const places = STOPS.flatMap((name) => attractions.find((x) => x.name === name) ?? []);
 
 export default function Road() {
   return (
@@ -37,9 +40,8 @@ export default function Road() {
             return a ? (
               <li key={name}>
                 <span className="miles">{a.distance}</span>
-                <a href={a.url} target="_blank" rel="noopener noreferrer">
+                <a href={a.url} data-place={a.name} aria-haspopup="dialog">
                   {name.replace(" & Gardens", "")}
-                  <span className="sr-only"> (opens in a new tab)</span>
                 </a>
                 <span className="note">{DIRECTION[name]}</span>
               </li>
@@ -53,6 +55,7 @@ export default function Road() {
           })}
         </ol>
       </div>
+      <Guidebook places={places} />
     </div>
   );
 }

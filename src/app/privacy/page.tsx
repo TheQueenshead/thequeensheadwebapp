@@ -37,7 +37,9 @@ export default function PrivacyPage() {
           <p>
             Enquiry and newsletter emails are delivered by Resend (resend.com), acting as our
             data processor. This website is hosted by Vercel. Both operate under GDPR-compliant
-            terms. Embedded Google Maps may set cookies governed by Google&rsquo;s privacy policy.
+            terms. Embedded Google Maps may set cookies governed by Google&rsquo;s privacy policy. If
+            you open another organisation&rsquo;s website inside our local guide, that site&rsquo;s own
+            privacy and cookie policies apply.
           </p>
           <h2>How long we keep it</h2>
           <p>

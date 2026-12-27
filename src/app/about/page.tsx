@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero, Photo, Section, SectionHead, Card, CTABand } from "@/components/ui";
+import Guidebook from "@/components/Guidebook";
 import { attractions, walks } from "@/data/local";
 import { site } from "@/data/site";
 
@@ -104,8 +105,8 @@ export default function AboutPage() {
                 <span className="shrink-0 text-sm font-semibold text-wine">{a.distance}</span>
               </div>
               <p className="mt-2 flex-1 text-sm text-body">{a.desc}</p>
-              <a href={a.url} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-sm font-semibold text-wine">
-                Visit website →<span className="sr-only"> for {a.name} (opens in a new tab)</span>
+              <a href={a.url} data-place={a.name} aria-haspopup="dialog" className="mt-3 self-start py-1 text-sm font-semibold text-wine underline decoration-1 underline-offset-4">
+                Map and details<span className="sr-only"> for {a.name}</span>
               </a>
             </li>
           ))}
@@ -134,9 +135,15 @@ export default function AboutPage() {
                 <h3 className="text-xl">{w.name}</h3>
                 {w.distance && <p className="mt-1 text-sm font-semibold text-wine">{w.distance}</p>}
                 <p className="mt-3 flex-1 text-sm text-body">{w.desc}</p>
-                <a href={w.url} target="_blank" rel="noopener noreferrer" className="mt-4 text-sm font-semibold text-wine">
-                  Route on {w.source} →<span className="sr-only"> (opens in a new tab)</span>
-                </a>
+                {w.embed ? (
+                  <a href={w.url} data-place={w.name} aria-haspopup="dialog" className="mt-4 text-sm font-semibold text-wine underline decoration-1 underline-offset-4">
+                    See the route
+                  </a>
+                ) : (
+                  <a href={w.url} target="_blank" rel="noopener noreferrer" className="mt-4 text-sm font-semibold text-wine underline decoration-1 underline-offset-4">
+                    Route on {w.source}<span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                )}
               </Card>
             ))}
           </div>
@@ -157,6 +164,7 @@ export default function AboutPage() {
         primary={{ href: "/book", label: "Book a table" }}
         secondary={{ href: "/rooms", label: "Stay the night" }}
       />
+      <Guidebook places={[...attractions, ...walks.filter((w) => w.embed)]} />
     </>
   );
 }
