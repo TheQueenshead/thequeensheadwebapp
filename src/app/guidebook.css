@@ -33,6 +33,9 @@ html:has(.gb[open]) { overflow: hidden; }
 @starting-style {
   .gb[open]::backdrop { background: rgba(20, 2, 4, 0); }
 }
+/* The panel takes focus when it opens; the ring belongs on its controls */
+.gb:focus-visible { outline: none; }
+.gb-views button:focus-visible { outline: 2px solid currentColor; outline-offset: -6px; }
 .gb-sheet {
   display: flex;
   flex-direction: column;

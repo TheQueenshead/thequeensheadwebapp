@@ -22,14 +22,16 @@ export default function Guidebook({ places }: { places: Place[] }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const body = useRef<HTMLDivElement>(null);
   const pages = useRef(0); // pages opened inside the embedded website
-  const from = useRef<{ link: HTMLElement; y: number } | null>(null); // where to return people to
+  const from = useRef<{ link: HTMLElement; y: number; keyboard: boolean } | null>(null); // where to return people to
   const [index, setIndex] = useState<number | null>(null);
   const [site, setSite] = useState(false);
+  const [loaded, setLoaded] = useState(""); // the website that has finished opening
 
   const show = useCallback(
     (i: number) => {
       pages.current = 0;
       setIndex(i);
+      setLoaded("");
       setSite(!places[i].mapTo && Boolean(places[i].embed));
       body.current?.scrollTo({ top: 0 });
     },
@@ -44,7 +46,7 @@ export default function Guidebook({ places }: { places: Place[] }) {
       const i = places.findIndex((p) => p.name === link?.dataset.place);
       if (i < 0) return;
       e.preventDefault();
-      from.current = { link: link!, y: window.scrollY };
+      from.current = { link: link!, y: window.scrollY, keyboard: e.detail === 0 };
       show(i);
       el.showModal();
       // So the phone's Back button closes the panel instead of leaving the site
@@ -98,9 +100,9 @@ export default function Guidebook({ places }: { places: Place[] }) {
       onClose={() => {
         setSite(false);
         // Safari can lose both the place on the page and the focused link
-        const { link, y } = from.current!;
+        const { link, y, keyboard } = from.current!;
         const restore = () => window.scrollTo({ top: y, behavior: "instant" });
-        link.focus({ preventScroll: true });
+        link.focus({ preventScroll: true, focusVisible: keyboard } as FocusOptions);
         restore();
         requestAnimationFrame(restore);
       }}
@@ -128,7 +130,7 @@ export default function Guidebook({ places }: { places: Place[] }) {
 
           {place.embed && place.mapTo && (
             <div className="gb-views" role="group" aria-label="What to show">
-              <button type="button" aria-pressed={!site} onClick={() => setSite(false)}>Our guide</button>
+              <button type="button" aria-pressed={!site} onClick={() => { setSite(false); setLoaded(""); }}>Our guide</button>
               <button type="button" aria-pressed={site} onClick={() => setSite(true)}>Their website</button>
             </div>
           )}
@@ -140,14 +142,17 @@ export default function Guidebook({ places }: { places: Place[] }) {
                 <a href={place.url} target="_blank" rel="noopener noreferrer">Open in a new tab</a>
               </p>
               <div>
-                <span role="status">Opening {host(place.url)}…</span>
+                <span role="status">{loaded !== place.url && `Opening ${host(place.url)}…`}</span>
                 {/* No "allow-top-navigation": the site inside can't take over the page */}
                 <iframe
                   src={place.url}
                   title={`${title}: ${host(place.url)}`}
                   sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"
                   referrerPolicy="strict-origin-when-cross-origin"
-                  onLoad={() => (pages.current += 1)}
+                  onLoad={() => {
+                    pages.current += 1;
+                    setLoaded(place.url);
+                  }}
                 />
               </div>
             </div>
