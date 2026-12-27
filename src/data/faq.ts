@@ -40,7 +40,7 @@ export const faqGroups = [
         ? { q: "Can you provide food for a private event?", a: "Our kitchen isn’t open yet. Tell us what you’d like for food in your enquiry and we’ll talk through the options for your date." }
         : { q: "Can you provide food for a private event?", a: "Yes. Tell us about your group, your budget and any dietary needs and we’ll put together food and drink to suit." },
       { q: "How do I find out what’s on?", a: "Upcoming events are listed on our Events page. New events go on Instagram and to our newsletter first, so sign up to hear about them before anyone else." },
-      { q: "Do you sell gift cards?", a: "We do. Send us a gift card enquiry with the amount and who it’s for, and we’ll take payment over the phone or by bank transfer. You can collect the card from the bar, or we’ll post it to you or straight to the recipient." },
+      { q: "Do you sell gift cards?", a: "We’re taking gift card enquiries for now. Send us one with the amount you have in mind and who it’s for, and we’ll get back to you by email or phone. It’s only an enquiry, not an order." },
     ],
   },
   {
