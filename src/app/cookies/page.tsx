@@ -14,7 +14,7 @@ const used = [
   {
     name: "Your cookie choice",
     who: "This website",
-    does: "Remembers what you accepted or rejected, so we don’t keep asking. The cookie is called qh-cookies-2 and does nothing else.",
+    does: "Remembers whether you accepted or rejected cookies, so we don’t keep asking. The cookie is called qh-cookies-1 and does nothing else.",
     when: "Set when you choose. Lasts six months.",
   },
   {
@@ -22,12 +22,6 @@ const used = [
     who: "Cloudflare Turnstile",
     does: "Checks that forms are sent by people, not spam robots. It looks at technical details of your browser and internet connection. We need it to keep the forms safe, so it isn’t part of the accept or reject choice.",
     when: "Only when you start filling in a form.",
-  },
-  {
-    name: "Visitor numbers",
-    who: "Vercel Web Analytics, from the company that hosts this website",
-    does: "Counts visits, so we can see which pages people look at, which website sent them, roughly where they are (country, region or city) and what kind of device and browser they use. It doesn’t set any cookies. It can’t recognise you from one day to the next, or on other websites.",
-    when: "Only if you accept.",
   },
   {
     name: "Maps",
@@ -54,14 +48,15 @@ export default function CookiesPage() {
             those, and anything similar, on this website.
           </p>
           <p>
-            <strong>We only count your visit if you say yes.</strong> We have no advertising or social
-            media trackers. Maps and other websites shown inside ours may use cookies, so those wait
-            for your yes too. The one exception is the security check on our forms, explained below.
+            <strong>We don&rsquo;t track you.</strong> We have no visitor statistics, advertising or
+            social media trackers on this website. Some features come from other companies that may
+            use cookies, and those wait until you say yes. The one exception is the security check on
+            our forms, explained below.
           </p>
           <h2>Your choice</h2>
           <p>
-            You can accept everything, reject everything or choose for yourself, and change your mind
-            whenever you like. If you say no, the rest of the website works as normal, and you&rsquo;ll see a button where a
+            You can accept or reject cookies, and change your mind whenever you like. If you reject
+            them, the rest of the website works as normal, and you&rsquo;ll see a button where a
             map or another website would be.
           </p>
           <p>
@@ -83,15 +78,14 @@ export default function CookiesPage() {
           ))}
           <h2>Removing cookies</h2>
           <p>
-            If you change from accept to reject, we stop counting your visit and stop loading maps
-            and other websites straight away. We can&rsquo;t delete cookies those companies have already saved, but you can,
+            If you change from accept to reject, we stop loading maps and other websites straight
+            away. We can&rsquo;t delete cookies those companies have already saved, but you can,
             in your browser&rsquo;s settings.
           </p>
           <h2>Find out more</h2>
           <ul>
             <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google&rsquo;s privacy policy</a></li>
             <li><a href="https://www.cloudflare.com/turnstile-privacy-policy/" target="_blank" rel="noopener noreferrer">Cloudflare Turnstile&rsquo;s privacy notice</a></li>
-            <li><a href="https://vercel.com/docs/analytics/privacy-policy" target="_blank" rel="noopener noreferrer">How Vercel Web Analytics handles privacy</a></li>
             <li><Link href="/privacy">Our privacy policy</Link></li>
           </ul>
           <p>
