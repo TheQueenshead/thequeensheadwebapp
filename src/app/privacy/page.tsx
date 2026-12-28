@@ -32,6 +32,11 @@ export default function PrivacyPage() {
           <p>
             When you send a form we also use your internet (IP) address to block spam.
           </p>
+          <p>
+            If you accept it in our cookie choices, we count your visit: the pages you look at, the
+            website that sent you, your rough location (country, region or city) and your type of
+            device and browser. We don&rsquo;t see who you are.
+          </p>
           <h2>How we use it, and why we&rsquo;re allowed to</h2>
           <ul>
             <li>
@@ -48,6 +53,11 @@ export default function PrivacyPage() {
               unsubscribe at any time using the link in every email.
             </li>
             <li>
+              <strong>Visitor numbers:</strong> to see which pages are useful, with your consent. You
+              can change your mind at any time under &ldquo;Cookie choices&rdquo; at the bottom of
+              every page.
+            </li>
+            <li>
               <strong>Spam checks:</strong> to keep our forms safe, which is in our legitimate
               interests.
             </li>
@@ -56,7 +66,7 @@ export default function PrivacyPage() {
           <h2>Who handles it for us</h2>
           <ul>
             <li>Resend delivers our enquiry and newsletter emails.</li>
-            <li>Vercel hosts this website.</li>
+            <li>Vercel hosts this website and counts visits for us.</li>
             <li>Cloudflare checks that forms are sent by people, not spam robots.</li>
           </ul>
           <p>
@@ -65,9 +75,9 @@ export default function PrivacyPage() {
           </p>
           <h2>Cookies, maps and other websites</h2>
           <p>
-            We don&rsquo;t track you around this website. Google Maps, and other
-            organisations&rsquo; websites shown in our local guide, only load if you accept cookies
-            or ask to see them. Once open, their own privacy and cookie policies apply. Our{" "}
+            We only count visits from people who accept. Google Maps, and other
+            organisations&rsquo; websites shown in our local guide, only load if you accept or ask
+            to see them. Once open, their own privacy and cookie policies apply. Our{" "}
             <Link href="/cookies">cookie policy</Link> lists everything and lets you change your
             choice.
           </p>

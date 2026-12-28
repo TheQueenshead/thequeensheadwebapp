@@ -7,6 +7,7 @@ import "./cookies.css";
 import { site } from "@/data/site";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import VisitorCount from "@/components/VisitorCount";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import CookieBanner from "@/components/CookieBanner";
 import JsonLd from "@/components/JsonLd";
@@ -72,6 +73,7 @@ export default function RootLayout({
         <WhatsAppButton />
         <JsonLd />
         <RevealOnScroll />
+        <VisitorCount />
       </body>
     </html>
   );

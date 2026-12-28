@@ -156,6 +156,7 @@ automatically. Everything else is static and very fast.
 - [ ] Behold feed connected and `BEHOLD_FEED_URL` set, so the gallery shows the pub's Instagram
 - [ ] Client to review `privacy`, `cookies` and `accessibility` pages (legal name, how long details are kept)
 - [ ] Resend domain verified, Turnstile keys created, all env vars set in Vercel Production
+- [ ] Switch on Web Analytics for the live project in Vercel (Analytics → Enable), then deploy again. It only counts people who accept cookies
 - [ ] Send a test enquiry and newsletter sign-up on the live domain
 - [ ] Add a Vercel Firewall rate-limit rule for `/api/*`
 - [ ] Add a favicon (`src/app/favicon.ico`) from the client's logo

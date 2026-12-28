@@ -24,14 +24,18 @@
 .ck a { font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
 .ck-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
 .ck-buttons .btn { min-height: 48px; }
-/* Room to scroll, so the banner never hides the end of the page */
-html:has(.ck) { scroll-padding-bottom: 17rem; }
-body:has(.ck) { padding-bottom: 15rem; }
+.ck-wide { grid-column: 1 / -1; }
+.ck-choose { min-height: 32px; font-size: 0.95rem; font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
+.ck-pick { display: flex; flex-wrap: wrap; gap: 0.25rem 2rem; margin-top: 0.75rem; }
+.ck-pick label { display: flex; align-items: center; gap: 0.65rem; min-height: 40px; font-weight: 600; }
+.ck-pick input { width: 1.35rem; height: 1.35rem; accent-color: var(--color-gold); }
+/* --ck is the banner's height (CookieBanner.tsx). It keeps the end of the
+   page, and whatever you tab to, clear of the banner. */
+html { scroll-padding-bottom: var(--ck, 0px); }
+body { padding-bottom: var(--ck, 0px); }
 @media (min-width: 800px) {
   .ck-in { grid-template-columns: 1fr auto; align-items: center; }
   .ck-buttons { grid-template-columns: 9rem 9rem; }
-  html:has(.ck) { scroll-padding-bottom: 10rem; }
-  body:has(.ck) { padding-bottom: 10rem; }
 }
 
 [data-embed]:focus { outline: none; }
