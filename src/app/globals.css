@@ -3,7 +3,8 @@
 /* =========================================================
    THE QUEEN'S HEAD, LITTLEBURY — DESIGN TOKENS
    Ported from the agreed brand design system (css/style.css)
-     ink   #000000  text / deep contrast
+     ink      #000000  text / deep contrast
+     oxblood  #3f0b10  main dark ground, from the pub's own posters
      wine  #8E1616  primary accent — signage red
      gold  #E8C999  secondary accent — warm brass
      cream #F8EEDF  background — parchment
@@ -11,6 +12,8 @@
 
 @theme {
   --color-ink: #000000;
+  --color-oxblood: #3f0b10;
+  --color-oxblood-deep: #2a060a;
   --color-wine: #8e1616;
   --color-wine-dark: #6e1010;
   --color-gold: #e8c999;
@@ -23,13 +26,13 @@
   --color-oak: #3b2a1e;
   --color-plaster: #efe3cf;
 
-  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-display: var(--font-caslon), Georgia, "Times New Roman", serif;
   --font-body: var(--font-work-sans), -apple-system, BlinkMacSystemFont,
     "Segoe UI", sans-serif;
 
-  --radius-sm: 6px;
-  --radius-md: 14px;
-  --radius-lg: 28px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
 
   --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.08);
   --shadow-lift: 0 12px 32px rgba(0, 0, 0, 0.14);
@@ -50,8 +53,9 @@
   h2,
   h3,
   h4 {
-    @apply font-display text-ink font-semibold;
-    line-height: 1.12;
+    @apply font-display text-ink font-medium;
+    line-height: 1.04;
+    letter-spacing: -0.01em;
   }
 
   ::selection {
@@ -105,8 +109,8 @@
   font-weight: 600;
   font-size: 0.95rem;
   padding: 0.85rem 1.6rem;
-  border-radius: 999px;
-  border: 2px solid transparent;
+  border-radius: 0;
+  border: 1px solid transparent;
   line-height: 1;
   text-decoration: none;
   cursor: pointer;
@@ -128,17 +132,16 @@
 @utility btn-primary {
   background: var(--color-wine);
   color: #fff;
-  box-shadow: var(--shadow-soft);
+  box-shadow: inset 0 0 0 3px var(--color-wine), inset 0 0 0 4px rgba(232, 201, 153, 0.55);
 }
 .btn-primary:hover {
   background: var(--color-wine-dark);
-  box-shadow: var(--shadow-lift);
 }
 
 @utility btn-gold {
   background: var(--color-gold);
   color: var(--color-ink);
-  box-shadow: var(--shadow-soft);
+  box-shadow: inset 0 0 0 3px var(--color-gold), inset 0 0 0 4px rgba(63, 11, 16, 0.4);
 }
 .btn-gold:hover {
   background: var(--color-gold-dark);
@@ -199,8 +202,8 @@
 @utility form-panel {
   background: #fff;
   border: 1px solid rgba(59, 42, 30, 0.16);
-  border-top: 8px solid var(--color-oak);
-  /* Square corners: the oak rail is a beam, and a beam doesn't round off */
+  outline: 1px solid rgba(142, 22, 22, 0.35);
+  outline-offset: -8px;
   border-radius: 0;
   padding: clamp(1.5rem, 4vw, 2.5rem);
 }
@@ -225,17 +228,12 @@
   letter-spacing: 0.02em;
 }
 
-/* Timber band: close-studded oak framing with plaster between */
+/* Moulding: the gold lines round the painted sign, used between sections */
 @utility timber-band {
-  height: 72px;
-  background:
-    linear-gradient(var(--color-oak), var(--color-oak)) top / 100% 10px no-repeat,
-    linear-gradient(var(--color-oak), var(--color-oak)) bottom / 100% 10px no-repeat,
-    repeating-linear-gradient(
-      90deg,
-      var(--color-oak) 0 11px,
-      var(--color-plaster) 11px 29px
-    );
+  height: 9px;
+  background: var(--color-oxblood);
+  border-block: 1px solid var(--color-gold-dark);
+  box-shadow: inset 0 3px 0 var(--color-oxblood), inset 0 4px 0 rgba(216, 181, 124, 0.45);
 }
 /* Prose for blog posts */
 .prose-brand h2 {

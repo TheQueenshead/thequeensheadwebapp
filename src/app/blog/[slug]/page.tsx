@@ -57,7 +57,7 @@ export default async function BlogPostPage({ params }: Props) {
               {post.category}
             </p>
             <h1 className="max-w-[20ch] text-4xl text-white md:text-6xl">{post.title}</h1>
-            <p className="mt-5 text-white/80">
+            <p className="mt-5 text-white">
               <time dateTime={post.date}>{formatDate(post.date)}</time>
             </p>
           </div>

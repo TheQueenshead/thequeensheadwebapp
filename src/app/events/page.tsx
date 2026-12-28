@@ -13,8 +13,8 @@ export const metadata: Metadata = {
     "Events at The Queen’s Head, Littlebury. See what’s coming up and sign up to our newsletter to hear about new events first.",
 };
 
-// Re-render once a day so past events disappear without a redeploy
-export const revalidate = 86400;
+// Re-render every hour so past dates disappear without a redeploy
+export const revalidate = 3600;
 
 export default function EventsPage() {
   const list = upcoming(events);
@@ -87,14 +87,14 @@ export default function EventsPage() {
           {months.map(([month, evs]) => (
             <div key={month}>
               <h3 className="mb-6 font-display text-2xl text-wine">{month}</h3>
-              <ol className="reveal-stagger space-y-8 border-t-[3px] border-oak pt-8">
+              <ol className="reveal-stagger space-y-8 border-t border-wine pt-8">
                 {evs.map((e) => {
                   const d = eventDateParts(e.date);
                   return (
                     <li
                       key={e.slug}
                       id={e.slug}
-                      className="grid scroll-mt-28 gap-5 border-b border-dashed border-black/20 pb-8 md:grid-cols-[96px_200px_1fr] md:gap-8"
+                      className={`grid scroll-mt-28 gap-5 border-b border-dashed border-black/20 pb-8 md:gap-8 ${e.poster || e.image ? "md:grid-cols-[96px_200px_1fr]" : "md:grid-cols-[96px_1fr]"}`}
                     >
                       <time
                         dateTime={e.date}
@@ -102,7 +102,7 @@ export default function EventsPage() {
                       >
                         <span className="text-4xl font-bold leading-none">{d.day}</span>
                         <span className="text-xs uppercase tracking-widest">{d.mon}</span>
-                        <span className="text-xs text-white/70 md:mt-1">{d.weekday.slice(0, 3)}</span>
+                        <span className="text-xs text-white md:mt-1">{d.weekday.slice(0, 3)}</span>
                       </time>
                       {e.poster ? (
                         <a
@@ -114,9 +114,9 @@ export default function EventsPage() {
                         >
                           <Image src={e.poster} alt={e.posterAlt ?? `Poster for ${e.title}`} fill sizes="220px" className="object-contain" />
                         </a>
-                      ) : (
+                      ) : e.image && (
                         <div className="relative hidden aspect-[2/3] overflow-hidden rounded-[var(--radius-sm)] md:block">
-                          {e.image && <Photo id={e.image} sizes="220px" />}
+                          <Photo id={e.image} sizes="220px" />
                         </div>
                       )}
                       <div className="flex flex-col">
@@ -126,6 +126,11 @@ export default function EventsPage() {
                           {e.price ? ` · ${e.price}` : ""}
                         </p>
                         <p className="mt-3 flex-1 text-body">{e.desc}</p>
+                        {e.bookVia && (
+                          <p className="mt-4">
+                            <a href={e.bookVia.href} className="btn btn-outline btn-sm">{e.bookVia.label}</a>
+                          </p>
+                        )}
                         {e.bookable && (
                           <div className="mt-4">
                             <Link href={`/book?event=${e.slug}`} className="btn btn-outline btn-sm">

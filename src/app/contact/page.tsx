@@ -11,6 +11,9 @@ export const metadata: Metadata = {
     "Find The Queen’s Head in Littlebury, near Saffron Walden. Address, opening hours, map, directions and how to get in touch.",
 };
 
+// Re-render every hour so the holiday hours stay right without a redeploy
+export const revalidate = 3600;
+
 export default function ContactPage() {
   const waText = encodeURIComponent("Hello, I’d like to make an enquiry at The Queen’s Head.");
   return (
@@ -26,7 +29,7 @@ export default function ContactPage() {
       <Section tone="cream">
         <div className="grid items-start gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
           <div>
-            <h2 className="text-3xl md:text-[2.6rem]">Find us</h2>
+            <h2 className="text-4xl md:text-[3.4rem]">Find us</h2>
             <address className="mt-5 font-display text-2xl not-italic leading-snug text-ink">
               {site.address.line1}, {site.address.town}
               <br />
@@ -81,7 +84,6 @@ export default function ContactPage() {
                 )}
               </dl>
               <SocialLinks dark className="mt-5" />
-              <p className="mt-4 text-sm text-muted">Hours may change over Christmas, so check Instagram before you set off.</p>
             </div>
           </div>
 

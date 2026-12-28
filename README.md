@@ -154,7 +154,7 @@ automatically. Everything else is static and very fast.
 - [ ] Real reviews and live Google rating in `site.ts` (the section stays hidden until then)
 - [ ] Add real vacancies and perks in `careers.ts` if hiring (page shows "no vacancies" while empty)
 - [ ] Behold feed connected and `BEHOLD_FEED_URL` set, so the gallery shows the pub's Instagram
-- [ ] Client to review `privacy` and `accessibility` pages
+- [ ] Client to review `privacy`, `cookies` and `accessibility` pages (legal name, how long details are kept)
 - [ ] Resend domain verified, Turnstile keys created, all env vars set in Vercel Production
 - [ ] Send a test enquiry and newsletter sign-up on the live domain
 - [ ] Add a Vercel Firewall rate-limit rule for `/api/*`

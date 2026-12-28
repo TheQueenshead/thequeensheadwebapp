@@ -14,7 +14,7 @@ export default function StoryVideo({ className = "" }: { className?: string }) {
   const [playing, setPlaying] = useState(false);
   const { type, src, poster, title, portrait } = site.video;
   const hasVideo = Boolean(src);
-  const shape = portrait ? "mx-auto aspect-[9/16] max-w-sm" : "aspect-video";
+  const shape = portrait ? "mx-auto aspect-[9/16] w-full max-w-sm" : "aspect-video";
 
   return (
     <div

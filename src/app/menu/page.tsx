@@ -18,6 +18,9 @@ export const metadata: Metadata = site.comingSoon.menu
         "Spanish tapas, Mediterranean dining and British pub classics at The Queen’s Head, Littlebury. Full menu with dietary information.",
     };
 
+// Re-render every hour so the holiday hours stay right without a redeploy
+export const revalidate = 3600;
+
 export default function MenuPage() {
   return site.comingSoon.menu ? <MenuComingSoon /> : <FullMenu />;
 }

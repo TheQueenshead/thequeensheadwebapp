@@ -57,20 +57,20 @@ export const images = {
     alt: "A plate of food beside a glass of red wine",
   },
   barInterior: {
-    src: u("photo-1514933651103-005eec06c04b"),
-    alt: "A busy bar with chalkboard menus and warm pendant lights",
+    src: "/images/classic/pub-dog.jpg", // Unsplash photo-1588099631365
+    alt: "A dog lying on a red rug in front of an open pub fire",
   },
   fireplace: {
-    src: u("photo-1482938289607-e9573fc25ebb"),
-    alt: "A pale, misty winter field",
+    src: "/images/classic/pint-by-the-fire.jpg", // Unsplash photo-1652862730477
+    alt: "A pint of ale and a glass of white wine on a copper table beside a fire",
   },
   diningRoom: {
     src: u("photo-1517248135467-4c7edcad34c4"),
     alt: "A modern restaurant dining room with dark chairs",
   },
   privateDining: {
-    src: u("photo-1519167758481-83f550bb49b3"),
-    alt: "A large banqueting room with round tables",
+    src: "/images/classic/long-table.jpg", // Unsplash photo-1536392706976
+    alt: "A long table laid for a party, with flowers and candlelight",
   },
   garden: {
     src: u("photo-1592861956120-e524fc739696"),
@@ -110,8 +110,8 @@ export const images = {
 
   // Local area
   audleyEnd: {
-    src: u("photo-1533929736458-ca588d08c8be"),
-    alt: "Tower Bridge in London on a cloudy day",
+    src: "/images/classic/audley-end.jpg", // Pixabay #5076084
+    alt: "The front of Audley End House and its gardens",
   },
   countryside: {
     src: u("photo-1500382017468-9049fed747ef"),

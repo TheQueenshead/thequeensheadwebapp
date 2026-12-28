@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero, Photo, Section, SectionHead, Card, CTABand } from "@/components/ui";
+import Guidebook from "@/components/Guidebook";
 import { attractions, walks } from "@/data/local";
 import { site } from "@/data/site";
 
@@ -19,19 +20,19 @@ export default function AboutPage() {
       <PageHero
         title="A listed inn on the village High Street"
         lede="The Queen’s Head is a timber-framed, Grade II listed inn in the heart of Littlebury, a mile from Audley End House and a mile and a half from Saffron Walden."
-        image="barInterior"
+        image="pubSign"
       />
 
       <Section tone="cream">
         <div className="grid items-start gap-12 lg:grid-cols-[1.25fr_1fr] lg:gap-20">
           <div>
-            <h2 className="text-3xl md:text-[2.6rem]">The village pub, with rooms upstairs</h2>
+            <h2 className="text-4xl md:text-[3.4rem]">The village pub, with rooms upstairs</h2>
             <p className="mt-8 border-l-0 font-display text-2xl leading-snug text-ink md:text-[1.9rem]">
               We believe a pub should be the living room of its village, somewhere for a
               pint after work, a family celebration, a quiet evening for two,
               or a bed for the night after a day out at Audley End.
             </p>
-            <div className="mt-8 border-t-[3px] border-oak pt-6">
+            <div className="mt-8 border-t border-wine pt-6">
             <p className="mt-4">
               {site.comingSoon.menu ? (
                 <>
@@ -78,7 +79,7 @@ export default function AboutPage() {
           ].map((f) => (
             <li key={f.k} className="text-center md:px-8">
               <p className="font-display text-3xl text-gold">{f.k}</p>
-              <p className="mt-2 text-pretty text-white/80">{f.v}</p>
+              <p className="mt-2 text-pretty text-white">{f.v}</p>
             </li>
           ))}
         </ul>
@@ -98,14 +99,14 @@ export default function AboutPage() {
         />
         <ul className="reveal-stagger grid gap-x-12 gap-y-10 md:grid-cols-2">
           {attractions.map((a) => (
-            <li key={a.name} className="flex flex-col border-t-[3px] border-oak pt-5">
+            <li key={a.name} className="flex flex-col border-t border-wine pt-5">
               <div className="flex items-baseline justify-between gap-3">
                 <h3 className="text-xl">{a.name}</h3>
                 <span className="shrink-0 text-sm font-semibold text-wine">{a.distance}</span>
               </div>
               <p className="mt-2 flex-1 text-sm text-body">{a.desc}</p>
-              <a href={a.url} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-sm font-semibold text-wine">
-                Visit website →<span className="sr-only"> for {a.name} (opens in a new tab)</span>
+              <a href={a.url} data-place={a.name} aria-haspopup="dialog" className="mt-3 self-start py-1 text-sm font-semibold text-wine underline decoration-1 underline-offset-4">
+                Map and details<span className="sr-only"> for {a.name}</span>
               </a>
             </li>
           ))}
@@ -134,9 +135,15 @@ export default function AboutPage() {
                 <h3 className="text-xl">{w.name}</h3>
                 {w.distance && <p className="mt-1 text-sm font-semibold text-wine">{w.distance}</p>}
                 <p className="mt-3 flex-1 text-sm text-body">{w.desc}</p>
-                <a href={w.url} target="_blank" rel="noopener noreferrer" className="mt-4 text-sm font-semibold text-wine">
-                  Route on {w.source} →<span className="sr-only"> (opens in a new tab)</span>
-                </a>
+                {w.embed ? (
+                  <a href={w.url} data-place={w.name} aria-haspopup="dialog" className="mt-4 text-sm font-semibold text-wine underline decoration-1 underline-offset-4">
+                    See the route
+                  </a>
+                ) : (
+                  <a href={w.url} target="_blank" rel="noopener noreferrer" className="mt-4 text-sm font-semibold text-wine underline decoration-1 underline-offset-4">
+                    Route on {w.source}<span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                )}
               </Card>
             ))}
           </div>
@@ -157,6 +164,7 @@ export default function AboutPage() {
         primary={{ href: "/book", label: "Book a table" }}
         secondary={{ href: "/rooms", label: "Stay the night" }}
       />
+      <Guidebook places={[...attractions, ...walks.filter((w) => w.embed)]} />
     </>
   );
 }

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { img, type ImageKey } from "@/data/images";
 import { site } from "@/data/site";
+import { clock, dayFor, hoursText, londonNow } from "@/lib/opening";
 
 /* ---------- Photo: next/image wrapper keyed to images.ts ---------- */
 export function Photo({
@@ -24,15 +25,15 @@ export function Photo({
       alt={alt}
       fill={fill}
       sizes={sizes}
-      priority={priority}
+      preload={priority}
       className={`object-cover ${className}`}
     />
   );
 }
 
 /* ---------- Page hero (inner pages) ----------
-   Same language as the homepage: dark ground, the photo set in a framed
-   panel like the pub sign, and the timber band underneath. */
+   Same language as the homepage: oxblood ground, gold Caslon, and the photo
+   in a moulded frame like the painted sign. */
 export function PageHero({
   title,
   lede,
@@ -48,29 +49,25 @@ export function PageHero({
 }) {
   return (
     <>
-      <section className="relative isolate overflow-hidden bg-ink text-white">
+      <section className="bg-oxblood text-white">
         <div
-          aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_80%_40%,rgba(232,201,153,0.14),transparent_60%)]"
-        />
-        <div
-          className={`container-site grid items-center gap-10 py-12 md:py-16 ${
-            image ? "md:grid-cols-[1.15fr_1fr] md:gap-14" : ""
+          className={`container-site grid items-center gap-10 pb-16 pt-10 md:pb-20 md:pt-14 ${
+            image ? "md:grid-cols-[1.15fr_1fr] md:gap-16" : ""
           }`}
         >
           <div className="hero-in">
-            <h1 className="max-w-[18ch] text-balance text-4xl leading-[1.05] text-white md:text-[3.5rem]">
-              {title}
-            </h1>
-            {lede && <p className="mt-5 max-w-[56ch] text-pretty text-lg text-white/85">{lede}</p>}
+            <h1 className="max-w-[16ch] text-balance text-5xl leading-[0.98] text-gold md:text-[5rem]">{title}</h1>
+            {lede && <p className="mt-6 max-w-[52ch] text-pretty text-lg text-white">{lede}</p>}
             {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
           </div>
           {image && (
             <figure className="mx-auto w-full max-w-[420px] md:max-w-none">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-sm)] ring-1 ring-gold/40 ring-offset-8 ring-offset-ink">
-                <Photo id={image} sizes="(max-width: 768px) 90vw, 45vw" priority className="hero-photo" />
+              <div className="qh-frame">
+                <div className="relative aspect-[4/3] overflow-hidden">
+                  <Photo id={image} sizes="(max-width: 768px) 90vw, 45vw" priority className="hero-photo" />
+                </div>
               </div>
-              {caption && <figcaption className="mt-5 text-sm text-white/65">{caption}</figcaption>}
+              {caption && <figcaption className="mt-4 text-sm text-white">{caption}</figcaption>}
             </figure>
           )}
         </div>
@@ -85,24 +82,49 @@ export function PageHero({
    days muted. Reads straight from site.hours. */
 export function HoursBoard({ className = "" }: { className?: string }) {
   return (
-    <div className={`rounded-[var(--radius-md)] bg-ink p-7 text-white shadow-lift md:p-9 ${className}`}>
-      <h2 className="text-center text-3xl text-gold">Opening hours</h2>
-      <ul className="mt-6 divide-y divide-white/10 border-y border-white/10">
+    <div className={`qh-frame qh-frame-pad bg-oxblood text-white ${className}`}>
+      <h2 className="text-center text-4xl text-gold">Opening hours</h2>
+      <ul className="mt-6 divide-y divide-gold/30 border-y border-gold/30">
         {site.hours.map((h) => {
           const open = Boolean(h.close);
           return (
             <li key={h.day} className="flex items-baseline justify-between gap-4 py-2.5">
-              <span className={`font-display text-lg ${open ? "text-white" : "text-white/60"}`}>{h.day}</span>
-              <span className={`text-sm ${open ? "font-semibold text-gold" : "text-white/60"}`}>
-                {open ? `${h.open} – ${h.close}` : "Private hire"}
+              <span className={`font-display text-lg ${"text-white"}`}>{h.day}</span>
+              <span className={`text-sm ${open ? "font-semibold text-gold" : "text-white"}`}>
+                {open ? `${clock(h.open)} ${h.close === "close" ? "till late" : `to ${clock(h.close)}`}` : "Private hire"}
               </span>
             </li>
           );
         })}
       </ul>
+      <SpecialHours />
       {site.comingSoon.menu && (
-        <p className="mt-5 text-center text-sm text-white/75">Drinks only for now. Food is coming soon.</p>
+        <p className="mt-5 text-center text-sm text-white">Drinks only for now. Food is coming soon.</p>
       )}
+    </div>
+  );
+}
+
+/** Christmas, bank holidays and the like, from site.specialHours */
+function SpecialHours() {
+  const days = site.specialHours.filter((d) => d.date >= londonNow().date).map((d) => dayFor(d.date));
+  if (!days.length) return null;
+  const closed = days.filter((d) => !d.open).at(-1);
+  return (
+    <div className="mt-6 text-center">
+      <h3 className="text-2xl text-gold">Holiday hours</h3>
+      <ul className="mt-2 leading-relaxed">
+        {closed && (
+          <li>
+            Closed until {closed.weekday} {Number(closed.date.slice(8))}
+          </li>
+        )}
+        {days.filter((d) => d.open).map((d) => (
+          <li key={d.date}>
+            {d.name ?? d.weekday}: {hoursText(d)}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -122,7 +144,7 @@ export function Section({
   const tones = {
     cream: "bg-cream",
     white: "bg-white",
-    ink: "bg-ink text-white [&_h2]:text-white [&_h3]:text-white",
+    ink: "bg-oxblood text-white [&_h2]:text-white [&_h3]:text-white",
     wine: "bg-wine text-white [&_h2]:text-white [&_h3]:text-white",
   };
   return (
@@ -145,8 +167,8 @@ export function SectionHead({
 }) {
   return (
     <div className={`reveal mb-10 max-w-[680px] ${center ? "mx-auto text-center" : ""}`}>
-      <h2 className="text-balance text-3xl md:text-[2.6rem]">{title}</h2>
-      {lede && <p className={`mt-4 text-pretty text-lg ${light ? "text-white/80" : "text-muted"}`}>{lede}</p>}
+      <h2 className="text-balance text-4xl md:text-[3.4rem]">{title}</h2>
+      {lede && <p className={`mt-4 text-pretty text-lg ${light ? "text-white" : "text-body"}`}>{lede}</p>}
     </div>
   );
 }
@@ -187,7 +209,7 @@ export function ImageTile({
             →
           </span>
         </h3>
-        {subtitle && <p className="mt-1 text-sm text-white/80">{subtitle}</p>}
+        {subtitle && <p className="mt-1 text-sm text-white">{subtitle}</p>}
       </div>
     </Link>
   );
@@ -212,7 +234,7 @@ export function CTABand({
       <div className="reveal flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
         <div>
           <h2 className="text-3xl md:text-4xl">{title}</h2>
-          {text && <p className="mt-2 max-w-[56ch] text-white/85">{text}</p>}
+          {text && <p className="mt-2 max-w-[56ch] text-white">{text}</p>}
         </div>
         <div className="flex flex-wrap gap-3">
           <Link href={primary.href} className="btn btn-gold">
@@ -238,7 +260,7 @@ export function Card({
   className?: string;
 }) {
   return (
-    <div className={`border-t-[3px] border-oak pt-5 ${className}`}>
+    <div className={`border-t border-wine pt-5 ${className}`}>
       {children}
     </div>
   );
@@ -253,10 +275,8 @@ export function Notice({ children }: { children: React.ReactNode }) {
   );
 }
 
-/* ---------- Timber band ----------
-   The building's own pattern: close-studded oak framing with limewashed
-   panels between, as on the front of the Queen's Head. Used as a divider
-   in place of decorative rules. */
+/* ---------- Moulding ----------
+   The gold lines round the painted sign, used as the rule between sections. */
 export function TimberBand({ className = "" }: { className?: string }) {
   return <div aria-hidden="true" className={`timber-band ${className}`} />;
 }

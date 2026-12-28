@@ -22,7 +22,7 @@ export default function Header({ showBlog = true }: { showBlog?: boolean }) {
   const pathname = usePathname();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => setScrolled(window.scrollY > 200);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -45,20 +45,24 @@ export default function Header({ showBlog = true }: { showBlog?: boolean }) {
 
   const nav = mainNav.filter((item) => showBlog || item.href !== "/blog");
 
+  // The homepage opens with the name in huge letters, so the small one waits
+  // until that has scrolled away
+  const hideLogo = pathname === "/" && !scrolled && !open;
+
   const isActive = (href: string) =>
     pathname === href || pathname.startsWith(href + "/");
 
   return (
     <header
-      className={`sticky top-0 z-50 border-b border-black/10 bg-cream/95 backdrop-blur transition-shadow duration-300 supports-[backdrop-filter]:bg-cream/85 ${
+      className={`sticky top-0 z-50 bg-oxblood text-white transition-shadow duration-300 ${
         scrolled ? "header-scrolled" : ""
       }`}
     >
       <nav
-        className="container-site flex items-center justify-between gap-2 py-3 sm:gap-4"
+        className="flex items-center justify-between gap-2 px-[var(--gutter)] py-3 sm:gap-4"
         aria-label="Main"
       >
-        <Logo />
+        <Logo className={`transition-opacity duration-300 ${hideLogo ? "invisible opacity-0" : ""}`} />
 
         {/* Full nav only from xl (1280px) — below that the logo, eight links and
             both buttons don't fit on one line, so the menu button is used */}
@@ -68,10 +72,10 @@ export default function Header({ showBlog = true }: { showBlog?: boolean }) {
               <Link
                 href={item.href}
                 aria-current={isActive(item.href) ? "page" : undefined}
-                className={`border-b-2 py-1 text-[0.95rem] font-medium transition-colors hover:border-wine hover:text-wine ${
+                className={`border-b-2 py-1 text-[0.95rem] font-medium transition-colors hover:border-gold ${
                   isActive(item.href)
-                    ? "border-wine text-wine"
-                    : "border-transparent text-ink"
+                    ? "border-gold text-white"
+                    : "border-transparent text-white"
                 }`}
               >
                 {item.label}
@@ -82,31 +86,31 @@ export default function Header({ showBlog = true }: { showBlog?: boolean }) {
 
         <div className="flex items-center gap-2">
           {showStay && (
-            <Link href="/rooms" className="btn btn-outline btn-sm hidden whitespace-nowrap md:inline-flex">
+            <Link href="/rooms" className="btn btn-outline-light btn-sm hidden whitespace-nowrap md:inline-flex">
               Stay
             </Link>
           )}
-          <Link href={primaryCta.href} className="btn btn-primary btn-sm whitespace-nowrap">
+          <Link href={primaryCta.href} className="btn btn-gold btn-sm whitespace-nowrap">
             {/* Short label on phones so the header fits a 320px screen */}
             <span className="sm:hidden" aria-hidden="true">{primaryCta.short}</span>
             <span className="sr-only sm:not-sr-only">{primaryCta.label}</span>
           </Link>
           <button
             type="button"
-            className="inline-flex h-10 w-10 shrink-0 flex-col items-center justify-center gap-[5px] rounded-lg border-2 border-ink xl:hidden"
+            className="inline-flex h-10 w-10 shrink-0 flex-col items-center justify-center gap-[5px] border border-gold xl:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((v) => !v)}
           >
             <span
-              className={`block h-0.5 w-5 bg-ink transition-transform ${
+              className={`block h-0.5 w-5 bg-white transition-transform ${
                 open ? "translate-y-[7px] rotate-45" : ""
               }`}
             />
-            <span className={`block h-0.5 w-5 bg-ink ${open ? "opacity-0" : ""}`} />
+            <span className={`block h-0.5 w-5 bg-white ${open ? "opacity-0" : ""}`} />
             <span
-              className={`block h-0.5 w-5 bg-ink transition-transform ${
+              className={`block h-0.5 w-5 bg-white transition-transform ${
                 open ? "-translate-y-[7px] -rotate-45" : ""
               }`}
             />
@@ -118,17 +122,17 @@ export default function Header({ showBlog = true }: { showBlog?: boolean }) {
       <div
         id="mobile-menu"
         hidden={!open}
-        className="absolute inset-x-0 top-full h-[calc(100vh-100%)] overflow-y-auto border-t border-black/10 bg-cream xl:hidden"
+        className="absolute inset-x-0 top-full h-[calc(100vh-100%)] overflow-y-auto border-t border-gold/40 bg-oxblood xl:hidden"
       >
-        <ul className="container-site flex flex-col gap-1 py-6">
+        <ul className="flex flex-col gap-1 px-[var(--gutter)] py-6">
           {[{ href: "/", label: "Home" }, ...nav, { href: "/faq", label: "FAQ" }].map(
             (item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
                   aria-current={pathname === item.href ? "page" : undefined}
-                  className={`block rounded-lg px-3 py-3 font-display text-xl ${
-                    pathname === item.href ? "bg-white text-wine" : "text-ink"
+                  className={`block py-2.5 font-display text-3xl ${
+                    pathname === item.href ? "text-gold" : "text-white"
                   }`}
                 >
                   {item.label}
@@ -136,12 +140,12 @@ export default function Header({ showBlog = true }: { showBlog?: boolean }) {
               </li>
             ),
           )}
-          <li className="mt-4 flex flex-wrap gap-3 px-3">
-            <Link href={primaryCta.href} className="btn btn-primary">
+          <li className="mt-4 flex flex-wrap gap-3">
+            <Link href={primaryCta.href} className="btn btn-gold">
               {primaryCta.label}
             </Link>
             {showStay && (
-              <Link href="/rooms" className="btn btn-outline">
+              <Link href="/rooms" className="btn btn-outline-light">
                 Stay
               </Link>
             )}

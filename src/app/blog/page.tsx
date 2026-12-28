@@ -69,7 +69,7 @@ export default function BlogPage() {
       <Section tone="ink">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="text-3xl">Get these in your inbox</h2>
-          <p className="mb-8 mt-3 text-white/80">Roughly once a month: new menus, upcoming events, local tips.</p>
+          <p className="mb-8 mt-3 text-white">Roughly once a month: new menus, upcoming events, local tips.</p>
           <div className="form-panel text-body">
             <NewsletterForm />
           </div>

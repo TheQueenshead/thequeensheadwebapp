@@ -17,13 +17,13 @@ export default function GiftCardsPage() {
         title="Give someone a night at the pub"
         lede={
           site.comingSoon.menu
-            ? "A Queen’s Head gift card is a lovely way to treat someone to an evening at the bar, a meal once our kitchen opens, or a night in one of our rooms. Tell us what you have in mind and we’ll arrange it."
-            : "A Queen’s Head gift card is a lovely way to treat someone to dinner, drinks or a night in one of our rooms. Tell us what you have in mind and we’ll arrange it."
+            ? "A Queen’s Head gift card is a lovely way to treat someone to an evening at the bar, a meal once our kitchen opens, or a night in one of our rooms. Tell us what you have in mind and we’ll get back to you."
+            : "A Queen’s Head gift card is a lovely way to treat someone to dinner, drinks or a night in one of our rooms. Tell us what you have in mind and we’ll get back to you."
         }
         image="giftCard"
       >
         <a href="#enquire" className="btn btn-gold">
-          Order a gift card
+          Ask about a gift card
         </a>
       </PageHero>
 
@@ -31,12 +31,11 @@ export default function GiftCardsPage() {
         <div className="grid items-start gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
           <div>
             <SectionHead title="How it works" />
-            <ol className="reveal border-t-[3px] border-oak">
+            <ol className="reveal border-t border-wine">
               {[
-                ["Tell us the amount", "Let us know the value you’d like and who it’s for."],
-                ["We get in touch", "We’ll confirm and take payment over the phone or by bank transfer."],
-                ["Choose delivery", "Collect the card from the bar, or we can post it to you or straight to the lucky recipient."],
-                ["They enjoy it", "We’ll explain exactly what it can be used for and how long it’s valid when we confirm your order."],
+                ["Tell us what you have in mind", "Let us know the amount you’re thinking of and who it’s for."],
+                ["We get in touch", "We’ll reply by email or phone to talk it through."],
+                ["You decide", "It’s only an enquiry, not an order, so there’s no commitment."],
               ].map(([t, d], i) => (
                 <li key={t} className="grid grid-cols-[3rem_1fr] gap-4 border-b border-dashed border-black/15 py-5">
                   <span className="font-display text-4xl leading-none text-wine" aria-hidden="true">
@@ -50,7 +49,7 @@ export default function GiftCardsPage() {
               ))}
             </ol>
             <p className="mt-6 text-sm text-muted">
-              We don&rsquo;t take card details through the website. Questions? Email{" "}
+              Prefer email? Write to{" "}
               <a href={`mailto:${site.email}`} className="font-semibold text-wine underline">
                 {site.email}
               </a>
@@ -58,24 +57,22 @@ export default function GiftCardsPage() {
             </p>
           </div>
 
-          <FormPanel title="Order a gift card" lede="We’ll be in touch to arrange payment and delivery.">
+          <FormPanel title="Ask about a gift card" lede="Send us an enquiry and we’ll get back to you.">
             <EnquiryForm
               type="gift-card"
               submitLabel="Send gift card enquiry"
               fields={[
-                { name: "amount", label: "Gift card value (£)", type: "number", min: 1, required: true, half: true, placeholder: "100" },
-                { name: "recipient", label: "Recipient’s name (optional)", half: true },
-                { name: "delivery", label: "Delivery preference", type: "select", required: true, options: ["Collect from the bar", "Post to me", "Post directly to the recipient"] },
-                { name: "message", label: "Message for the card (optional)", type: "textarea", placeholder: "Happy birthday, Mum!" },
+                { name: "amount", label: "Amount you have in mind (£)", type: "number", min: 1, required: true, half: true, placeholder: "100" },
+                { name: "recipient", label: "Recipient’s name (optional)" },
+                { name: "message", label: "Anything else we should know? (optional)", type: "textarea", placeholder: "It’s for my mum’s birthday in March" },
               ]}
               note={
                 <Notice>
-                  Gift cards are paid for over the phone or by bank transfer once we&rsquo;ve
-                  confirmed your order.
+                  This is an enquiry only. Sending it doesn&rsquo;t place an order.
                 </Notice>
               }
               successTitle="Thanks, we’ll be in touch"
-              successBody="We’ll call or email to arrange payment and get your gift card on its way."
+              successBody="We’ve got your gift card enquiry and we’ll reply by email or phone."
             />
           </FormPanel>
         </div>
